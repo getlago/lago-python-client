@@ -26,6 +26,18 @@ Install the lago-python-client via pip from PyPI:
 
 Check the [lago API reference](https://doc.getlago.com/docs/api/intro)
 
+## API v2 (beta)
+
+Configure the v2 client separately from the existing v1 client:
+
+```python
+from lago_python_client.v2 import Client
+
+client = Client(api_key="your-api-key")
+```
+
+See the [API v2 guide](docs/api-v2.md) for configuration, errors, and rate limits.
+
 ## Development
 
 ### Install the dependencies
