@@ -1,4 +1,4 @@
-"""API v2 schemas from OpenAPI fdb05a70dea2c243467b0dd886416d38a2159e8f."""
+"""API v2 schemas from OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0."""
 
 from typing import Any, Dict, List, Literal, Optional, Union
 
