@@ -26,17 +26,21 @@ Install the lago-python-client via pip from PyPI:
 
 Check the [lago API reference](https://doc.getlago.com/docs/api/intro)
 
-## API v2 (beta)
+### API v2 (beta)
 
-Configure the v2 client separately from the existing v1 client:
+Use the v2 client and models for the native API v2 endpoints:
 
 ```python
-from lago_python_client.v2 import Client
+from lago_python_client.v2 import Client, models
 
 client = Client(api_key="your-api-key")
+page = client.customers.find_all({"limit": 20})
+customer = client.customers.find("customer-123", {"expands": ["taxes"]})
+client.customers.patch(models.CustomerUpdate(name="Acme", description=None), "customer-123")
 ```
 
-See the [API v2 guide](docs/api-v2.md) for configuration, errors, and rate limits.
+The existing `lago_python_client.Client` continues to use API v1.
+See the [API v2 guide](docs/api-v2.md) for pagination, inputs, errors, and supported resources.
 
 ## Development
 

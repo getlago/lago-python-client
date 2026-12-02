@@ -1,9 +1,37 @@
-"""Client configuration for API v2."""
+"""Client for the native API v2 endpoints."""
 
 from typing import Optional
 from urllib.parse import urljoin
 
 from lago_python_client.services.rate_limit import RateLimitCallback, RateLimitRetryConfig
+
+from .resources.activity_log import ActivityLogClient
+from .resources.api_log import ApiLogClient
+from .resources.billable_metric import BillableMetricClient
+from .resources.billing_entity import BillingEntityClient
+from .resources.catalog_plan import CatalogPlanClient
+from .resources.contract import ContractClient
+from .resources.contract_applied_rate_card import ContractAppliedRateCardClient
+from .resources.contract_rate_phase import ContractRatePhaseClient
+from .resources.credit_note import CreditNoteClient
+from .resources.customer import CustomerClient
+from .resources.event import EventClient
+from .resources.fee import FeeClient
+from .resources.invoice import InvoiceClient
+from .resources.organization import OrganizationClient
+from .resources.payment import PaymentClient
+from .resources.payment_receipt import PaymentReceiptClient
+from .resources.payment_request import PaymentRequestClient
+from .resources.plan_applied_rate_card import PlanAppliedRateCardClient
+from .resources.plan_rate_phase import PlanRatePhaseClient
+from .resources.product import ProductClient
+from .resources.product_category import ProductCategoryClient
+from .resources.product_filter import ProductFilterClient
+from .resources.rate_card import RateCardClient
+from .resources.rate_card_rate import RateCardRateClient
+from .resources.security_log import SecurityLogClient
+from .resources.tax import TaxClient
+from .resources.webhook_endpoint import WebhookEndpointClient
 
 OPENAPI_REVISION = "da58e617cebd16c790cca833e5cf697eaa36a08a"
 
@@ -29,3 +57,111 @@ class Client:
     @property
     def base_api_url(self) -> str:
         return urljoin(self.api_url or self.BASE_URL, self.API_PATH)
+
+    @property
+    def taxes(self) -> TaxClient:
+        return TaxClient(self)
+
+    @property
+    def product_categories(self) -> ProductCategoryClient:
+        return ProductCategoryClient(self)
+
+    @property
+    def products(self) -> ProductClient:
+        return ProductClient(self)
+
+    def product_filters(self, product_code: str) -> ProductFilterClient:
+        return ProductFilterClient(self, product_code=product_code)
+
+    @property
+    def rate_cards(self) -> RateCardClient:
+        return RateCardClient(self)
+
+    def rate_card_rates(self, rate_card_code: str) -> RateCardRateClient:
+        return RateCardRateClient(self, rate_card_code=rate_card_code)
+
+    @property
+    def plans(self) -> CatalogPlanClient:
+        return CatalogPlanClient(self)
+
+    def plan_applied_rate_cards(self, plan_code: str) -> PlanAppliedRateCardClient:
+        return PlanAppliedRateCardClient(self, plan_code=plan_code)
+
+    def plan_rate_phases(self, plan_code: str, applied_rate_card_code: str) -> PlanRatePhaseClient:
+        return PlanRatePhaseClient(self, plan_code=plan_code, applied_rate_card_code=applied_rate_card_code)
+
+    def contract_applied_rate_cards(self, contract_external_id: str) -> ContractAppliedRateCardClient:
+        return ContractAppliedRateCardClient(self, contract_external_id=contract_external_id)
+
+    def contract_rate_phases(self, contract_external_id: str, applied_rate_card_code: str) -> ContractRatePhaseClient:
+        return ContractRatePhaseClient(
+            self, contract_external_id=contract_external_id, applied_rate_card_code=applied_rate_card_code
+        )
+
+    @property
+    def contracts(self) -> ContractClient:
+        return ContractClient(self)
+
+    @property
+    def invoices(self) -> InvoiceClient:
+        return InvoiceClient(self)
+
+    @property
+    def fees(self) -> FeeClient:
+        return FeeClient(self)
+
+    @property
+    def payments(self) -> PaymentClient:
+        return PaymentClient(self)
+
+    @property
+    def payment_requests(self) -> PaymentRequestClient:
+        return PaymentRequestClient(self)
+
+    @property
+    def payment_receipts(self) -> PaymentReceiptClient:
+        return PaymentReceiptClient(self)
+
+    @property
+    def credit_notes(self) -> CreditNoteClient:
+        return CreditNoteClient(self)
+
+    @property
+    def customers(self) -> CustomerClient:
+        return CustomerClient(self)
+
+    @property
+    def organizations(self) -> OrganizationClient:
+        return OrganizationClient(self)
+
+    @property
+    def billing_entities(self) -> BillingEntityClient:
+        return BillingEntityClient(self)
+
+    @property
+    def billable_metrics(self) -> BillableMetricClient:
+        return BillableMetricClient(self)
+
+    @property
+    def events(self) -> EventClient:
+        return EventClient(self)
+
+    @property
+    def activity_logs(self) -> ActivityLogClient:
+        return ActivityLogClient(self)
+
+    @property
+    def api_logs(self) -> ApiLogClient:
+        return ApiLogClient(self)
+
+    @property
+    def security_logs(self) -> SecurityLogClient:
+        return SecurityLogClient(self)
+
+    @property
+    def webhook_endpoints(self) -> WebhookEndpointClient:
+        return WebhookEndpointClient(self)
+
+    @property
+    def catalog_plans(self) -> CatalogPlanClient:
+        return self.plans
