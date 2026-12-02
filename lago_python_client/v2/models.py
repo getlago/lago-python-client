@@ -1,4 +1,4 @@
-"""API v2 schemas from OpenAPI da58e617cebd16c790cca833e5cf697eaa36a08a."""
+"""API v2 schemas from OpenAPI fdb05a70dea2c243467b0dd886416d38a2159e8f."""
 
 from typing import Any, Dict, List, Literal, Optional, Union
 
@@ -322,6 +322,7 @@ class ContractAppliedRateCardUpdate(V2Model):
 
 class ContractCreate(V2Model):
     external_id: StrictStr = Field(...)
+    code: StrictStr = Field(..., min_length=1)
     external_customer_id: StrictStr = Field(...)
     name: Optional[StrictStr] = None
     plan_code: Optional[StrictStr] = None
@@ -1300,6 +1301,7 @@ class InvoiceCustomSectionObject(V2ResponseModel):
 class ContractObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     external_id: StrictStr = Field(...)
+    code: Optional[StrictStr] = Field(...)
     lago_customer_id: StrictStr = Field(...)
     external_customer_id: StrictStr = Field(...)
     name: Optional[StrictStr] = Field(...)
@@ -1330,6 +1332,7 @@ class ContractsPaginated(V2ResponseModel):
 
 class ContractBaseInput(V2Model):
     external_id: Optional[StrictStr] = None
+    code: Optional[StrictStr] = Field(None, min_length=1)
     external_customer_id: Optional[StrictStr] = None
     name: Optional[StrictStr] = None
     plan_code: Optional[StrictStr] = None

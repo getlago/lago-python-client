@@ -7,7 +7,7 @@ import pytest
 from lago_python_client.v2 import Client, models
 from lago_python_client.v2.base_client import serialize
 
-from .test_contracts import SAMPLES
+from .test_contracts import CONTRACTS, SAMPLES
 
 
 def test_create_draft_contracts(httpx_mock):
@@ -15,10 +15,78 @@ def test_create_draft_contracts(httpx_mock):
     body["contract"]["status"] = "draft"
     httpx_mock.add_response(method="POST", json=body)
     draft = models.ContractCreate(
-        external_id="contract-1", external_customer_id="customer-1", status="draft", started_at="2027-01-01T00:00:00Z"
+        external_id="contract-1",
+        code="initial",
+        external_customer_id="customer-1",
+        status="draft",
+        started_at="2027-01-01T00:00:00Z",
     )
     assert Client().contracts.create(draft).status == "draft"
     assert json.loads(httpx_mock.get_request().content)["contract"]["status"] == "draft"
+    assert json.loads(httpx_mock.get_request().content)["contract"]["code"] == "initial"
+
+
+@pytest.mark.parametrize("code", [None, "", 123])
+def test_contract_creation_requires_a_nonempty_string_code(code):
+    attributes = {"external_id": "contract-1", "external_customer_id": "customer-1", "code": code}
+    with pytest.raises(ValueError, match="code"):
+        models.ContractCreate(**attributes)
+
+
+def test_contract_creation_requires_code_and_updates_do_not():
+    attributes = {"external_id": "contract-1", "external_customer_id": "customer-1"}
+    with pytest.raises(ValueError, match="code"):
+        models.ContractCreate(**attributes)
+    with pytest.raises(ValueError, match="code"):
+        models.ContractCreateInput(contract=attributes)
+    assert serialize(models.ContractUpdate(name="Updated contract")) == {"name": "Updated contract"}
+    assert "code" not in models.ContractUpdate.__fields__
+
+
+@pytest.mark.parametrize("code", [None, "initial"])
+def test_contract_response_preserves_nullable_code(code, httpx_mock):
+    body = deepcopy(SAMPLES["Contract"])
+    body["contract"]["code"] = code
+    httpx_mock.add_response(json=body)
+    assert Client().contracts.find("contract-1").code == code
+
+
+def test_contract_response_requires_the_code_key():
+    body = deepcopy(SAMPLES["ContractObject"])
+    del body["code"]
+    with pytest.raises(ValueError, match="code"):
+        models.ContractObject.parse_obj(body)
+
+
+@pytest.mark.parametrize(
+    "operation",
+    [
+        operation
+        for operation in CONTRACTS["operations"]
+        if operation["path"].startswith("/contracts/")
+        and operation["http"] != "GET"
+        and operation["action"] != "publish"
+    ],
+    ids=lambda operation: operation["operation_id"],
+)
+@pytest.mark.parametrize("options", [None, {"contract_code": "annual + default"}])
+def test_contract_writes_keep_positional_timeout_and_optional_selector(operation, options, httpx_mock):
+    client = Client()
+    identifiers = {name: name + "-123" for name in operation["parents"] + operation["ids"]}
+    resource = getattr(client, operation["resource"])
+    if operation["parents"]:
+        resource = resource(*(identifiers[name] for name in operation["parents"]))
+    httpx_mock.add_response(json=SAMPLES[operation["response_schema"]])
+    arguments = [identifiers[name] for name in operation["ids"]]
+    if operation["request_schema"]:
+        arguments.insert(0, SAMPLES[operation["request_schema"]][operation["request_root"]])
+    arguments.append(httpx.Timeout(7.0))
+
+    getattr(resource, operation["action"])(*arguments, **({"options": options} if options is not None else {}))
+
+    request = httpx_mock.get_request()
+    assert dict(request.url.params) == (options or {})
+    assert request.extensions["timeout"]["read"] == pytest.approx(7.0)
 
 
 def test_publish_contract_without_body_and_with_query_options(httpx_mock):

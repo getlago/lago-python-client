@@ -1,7 +1,7 @@
 # API v2 (beta)
 
 The Python client supports the 156 operations in the [v2 OpenAPI specification at commit
-`da58e61`](https://github.com/getlago/lago-openapi/blob/da58e617cebd16c790cca833e5cf697eaa36a08a/openapi-v2.yaml).
+`fdb05a7`](https://github.com/getlago/lago-openapi/blob/fdb05a70dea2c243467b0dd886416d38a2159e8f/openapi-v2.yaml).
 
 ## Configure the client
 
@@ -136,6 +136,7 @@ Publish it when it is ready for billing.
 contract = client.contracts.create(
     models.ContractCreate(
         external_id="contract-123",
+        code="initial",
         external_customer_id="customer-123",
         status="draft",
         started_at="2027-01-01T00:00:00Z",
@@ -144,7 +145,18 @@ contract = client.contracts.create(
 contract = client.contracts.publish("contract-123", options={"expands": ["applied_rate_cards"]})
 ```
 
-Pass `contract_code` in `options` when several contracts share the external ID.
+A contract code is required on creation and cannot be changed. Pass `contract_code` in `options`
+when several contracts share the external ID, including canceled and terminated contracts.
+The selector is optional when the external ID identifies a single contract. It applies to contract
+retrieval, updates, termination, publishing, current usage, and nested rate cards and phases.
+
+```python
+client.contracts.update(
+    models.ContractUpdate(name="Updated contract"), "contract-123", options={"contract_code": "initial"}
+)
+client.contract_applied_rate_cards("contract-123").find_all({"contract_code": "initial"})
+```
+
 Use `client.contracts.find_all({"status": ["draft"]})` to list drafts.
 
 ## Webhook signing keys

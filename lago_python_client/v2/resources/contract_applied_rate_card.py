@@ -23,6 +23,8 @@ class ContractAppliedRateCardClient(BaseClient):
         self,
         input_object: Union[models.ContractAppliedRateCardCreate, Mapping[str, Any]],
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+        *,
+        options: Query = None,
     ) -> models.ContractAppliedRateCardObject:
         """POST /contracts/{contract_external_id}/applied_rate_cards."""
         return self._request(
@@ -32,6 +34,7 @@ class ContractAppliedRateCardClient(BaseClient):
             input_object=input_object,
             body_root="applied_rate_card",
             result_key="applied_rate_card",
+            options=options,
             timeout=timeout,
         )
 
@@ -54,6 +57,8 @@ class ContractAppliedRateCardClient(BaseClient):
         input_object: Union[models.ContractAppliedRateCardUpdate, Mapping[str, Any]],
         code: str,
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+        *,
+        options: Query = None,
     ) -> models.ContractAppliedRateCardObject:
         """PUT /contracts/{contract_external_id}/applied_rate_cards/{code}."""
         return self._request(
@@ -63,6 +68,7 @@ class ContractAppliedRateCardClient(BaseClient):
             input_object=input_object,
             body_root="applied_rate_card",
             result_key="applied_rate_card",
+            options=options,
             timeout=timeout,
             code=code,
         )
@@ -72,6 +78,8 @@ class ContractAppliedRateCardClient(BaseClient):
         input_object: Union[models.ContractAppliedRateCardUpdate, Mapping[str, Any]],
         code: str,
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+        *,
+        options: Query = None,
     ) -> models.ContractAppliedRateCardObject:
         """PATCH /contracts/{contract_external_id}/applied_rate_cards/{code}."""
         return self._request(
@@ -81,12 +89,13 @@ class ContractAppliedRateCardClient(BaseClient):
             input_object=input_object,
             body_root="applied_rate_card",
             result_key="applied_rate_card",
+            options=options,
             timeout=timeout,
             code=code,
         )
 
     def destroy(
-        self, code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
+        self, code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT, *, options: Query = None
     ) -> models.ContractAppliedRateCardObject:
         """DELETE /contracts/{contract_external_id}/applied_rate_cards/{code}."""
         return self._request(
@@ -94,6 +103,7 @@ class ContractAppliedRateCardClient(BaseClient):
             "/contracts/{contract_external_id}/applied_rate_cards/{code}",
             models.ContractAppliedRateCard,
             result_key="applied_rate_card",
+            options=options,
             timeout=timeout,
             code=code,
         )

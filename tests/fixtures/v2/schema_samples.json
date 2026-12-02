@@ -623,6 +623,7 @@
   "ContractObject": {
     "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
     "external_id": "example",
+    "code": "initial",
     "lago_customer_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
     "external_customer_id": "customer_123",
     "name": "example",
@@ -654,13 +655,15 @@
   "ContractCreateInput": {
     "contract": {
       "external_id": "contract_123",
-      "external_customer_id": "customer_123"
+      "external_customer_id": "customer_123",
+      "code": "initial"
     }
   },
   "Contract": {
     "contract": {
       "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
       "external_id": "example",
+      "code": "initial",
       "lago_customer_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
       "external_customer_id": "customer_123",
       "name": "example",

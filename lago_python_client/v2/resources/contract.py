@@ -48,6 +48,8 @@ class ContractClient(BaseClient):
         input_object: Union[models.ContractUpdate, Mapping[str, Any]],
         external_id: str,
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+        *,
+        options: Query = None,
     ) -> models.ContractObject:
         """PUT /contracts/{external_id}."""
         return self._request(
@@ -57,6 +59,7 @@ class ContractClient(BaseClient):
             input_object=input_object,
             body_root="contract",
             result_key="contract",
+            options=options,
             timeout=timeout,
             external_id=external_id,
         )
@@ -66,6 +69,8 @@ class ContractClient(BaseClient):
         input_object: Union[models.ContractUpdate, Mapping[str, Any]],
         external_id: str,
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+        *,
+        options: Query = None,
     ) -> models.ContractObject:
         """PATCH /contracts/{external_id}."""
         return self._request(
@@ -75,17 +80,21 @@ class ContractClient(BaseClient):
             input_object=input_object,
             body_root="contract",
             result_key="contract",
+            options=options,
             timeout=timeout,
             external_id=external_id,
         )
 
-    def destroy(self, external_id: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT) -> models.ContractObject:
+    def destroy(
+        self, external_id: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT, *, options: Query = None
+    ) -> models.ContractObject:
         """DELETE /contracts/{external_id}."""
         return self._request(
             "DELETE",
             "/contracts/{external_id}",
             models.Contract,
             result_key="contract",
+            options=options,
             timeout=timeout,
             external_id=external_id,
         )

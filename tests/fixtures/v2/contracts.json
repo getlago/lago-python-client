@@ -1,6 +1,6 @@
 {
-  "openapi_revision": "da58e617cebd16c790cca833e5cf697eaa36a08a",
-  "openapi_sha256": "cccf47a0dfe174c461ced8068517429ce48c08953b9ae86a3187cfb93ce7cdd5",
+  "openapi_revision": "fdb05a70dea2c243467b0dd886416d38a2159e8f",
+  "openapi_sha256": "71eee96af78dfcb1ec697d77212b60a8852a2d7626a24ee4716a996db0ae643a",
   "operations": [
     {
       "operation_id": "findAllTaxes",
@@ -916,7 +916,9 @@
       "request_root": null,
       "response_schema": "ContractAppliedRateCardsPaginated",
       "response_root": null,
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "createContractAppliedRateCard",
@@ -933,7 +935,9 @@
       "request_root": "applied_rate_card",
       "response_schema": "ContractAppliedRateCard",
       "response_root": "applied_rate_card",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "findContractAppliedRateCard",
@@ -952,7 +956,9 @@
       "request_root": null,
       "response_schema": "ContractAppliedRateCard",
       "response_root": "applied_rate_card",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "updateContractAppliedRateCard",
@@ -971,7 +977,9 @@
       "request_root": "applied_rate_card",
       "response_schema": "ContractAppliedRateCard",
       "response_root": "applied_rate_card",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "patchContractAppliedRateCard",
@@ -990,7 +998,9 @@
       "request_root": "applied_rate_card",
       "response_schema": "ContractAppliedRateCard",
       "response_root": "applied_rate_card",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "destroyContractAppliedRateCard",
@@ -1009,7 +1019,9 @@
       "request_root": null,
       "response_schema": "ContractAppliedRateCard",
       "response_root": "applied_rate_card",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "findAllContractRatePhases",
@@ -1027,7 +1039,9 @@
       "request_root": null,
       "response_schema": "ContractRatePhasesCollection",
       "response_root": null,
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "createContractRatePhase",
@@ -1045,7 +1059,9 @@
       "request_root": "rate_phase",
       "response_schema": "ContractRatePhase",
       "response_root": "rate_phase",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "updateContractRatePhase",
@@ -1065,7 +1081,9 @@
       "request_root": "rate_phase",
       "response_schema": "ContractRatePhase",
       "response_root": "rate_phase",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "patchContractRatePhase",
@@ -1085,7 +1103,9 @@
       "request_root": "rate_phase",
       "response_schema": "ContractRatePhase",
       "response_root": "rate_phase",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "destroyContractRatePhase",
@@ -1105,7 +1125,9 @@
       "request_root": null,
       "response_schema": "ContractRatePhase",
       "response_root": "rate_phase",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "findAllContracts",
@@ -1157,7 +1179,9 @@
       "request_root": null,
       "response_schema": "Contract",
       "response_root": "contract",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "updateContract",
@@ -1174,7 +1198,9 @@
       "request_root": "contract",
       "response_schema": "Contract",
       "response_root": "contract",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "patchContract",
@@ -1191,7 +1217,9 @@
       "request_root": "contract",
       "response_schema": "Contract",
       "response_root": "contract",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "destroyContract",
@@ -1208,7 +1236,9 @@
       "request_root": null,
       "response_schema": "Contract",
       "response_root": "contract",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "publishContract",
@@ -1247,7 +1277,9 @@
       "request_root": null,
       "response_schema": "ContractUsage",
       "response_root": "current_usage",
-      "query": {}
+      "query": {
+        "contract_code": "annual + default"
+      }
     },
     {
       "operation_id": "findAllInvoices",

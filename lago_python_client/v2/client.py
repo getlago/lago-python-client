@@ -33,7 +33,7 @@ from .resources.security_log import SecurityLogClient
 from .resources.tax import TaxClient
 from .resources.webhook_endpoint import WebhookEndpointClient
 
-OPENAPI_REVISION = "da58e617cebd16c790cca833e5cf697eaa36a08a"
+OPENAPI_REVISION = "fdb05a70dea2c243467b0dd886416d38a2159e8f"
 
 
 class Client:
