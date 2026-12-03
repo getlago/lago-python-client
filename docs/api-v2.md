@@ -46,6 +46,10 @@ The client uses Pydantic's v1 compatibility interface under Pydantic 2, matching
 Response models preserve additional server fields and are immutable. Decimal strings remain strings,
 and date and timestamp strings retain their original precision.
 
+Send decimal values as strings, such as `"12.5"`, and dates and timestamps as ISO 8601 strings.
+Dictionary inputs must contain JSON-serializable values; convert `Decimal` and `datetime` objects to strings first.
+Response aggregation types accept strings so legacy metrics remain readable. Input models accept only documented aggregation types.
+
 To get only the fields returned by the server:
 
 ```python
@@ -173,6 +177,7 @@ signing_key = endpoint.signing_keys[0].secret_key
 ```
 
 The `find`, `update`, and `patch` methods also support signing-key expansions.
+Signing secrets remain accessible through `secret_key` and explicit serialization, but are omitted when printing models.
 Retrieving signing keys requires webhook endpoint write permission. List and delete operations do not support expansions.
 
 ## Errors, retries, and timeouts
@@ -180,12 +185,14 @@ Retrieving signing keys requires webhook endpoint write permission. List and del
 ```python
 import httpx
 
-from lago_python_client.v2 import ApiError, RateLimitError
+from lago_python_client.v2 import ApiError, RateLimitError, ResponseDecodeError
 
 try:
     client.taxes.find("vat", timeout=httpx.Timeout(5.0))
 except RateLimitError as error:
     print(error.reset)
+except ResponseDecodeError as error:
+    print("Could not decode the response", error.status_code, error.url)
 except ApiError as error:
     print(error.status_code, error.code)
     for detail in error.details:
@@ -194,6 +201,10 @@ except ApiError as error:
 
 `ApiError` inherits from the existing `LagoApiError`. `RateLimitError` inherits from both the v2 `ApiError`
 and the existing `LagoRateLimitError`. Errors retain the response body, headers, URL, and HTTP status.
+`ResponseDecodeError` inherits from `ApiError` and indicates that a successful HTTP response could not be decoded.
+It retains the raw response text in `response`, the HTTP status, URL, and headers, and chains the original parsing exception.
+The client does not retry decoding failures. A create may already have succeeded; check the record before retrying.
+
 Structured error bodies expose `code` and the `details` array. Rate-limit errors also expose `limit`, `remaining`, and `reset`.
 
 HTTP 429 responses are retried up to three times by default. Configure this with `max_retries`,

@@ -769,9 +769,7 @@ class BillableMetricObject(V2ResponseModel):
     name: StrictStr = Field(...)
     code: StrictStr = Field(...)
     description: Optional[StrictStr] = Field(...)
-    aggregation_type: Literal[
-        "count_agg", "sum_agg", "max_agg", "unique_count_agg", "weighted_sum_agg", "latest_agg"
-    ] = Field(...)
+    aggregation_type: StrictStr = Field(...)
     weighted_interval: Optional[Literal["seconds"]] = Field(...)
     recurring: StrictBool = Field(...)
     rounding_function: Optional[Literal["round", "ceil", "floor"]] = Field(...)
@@ -2141,9 +2139,7 @@ class BillableMetricEndpointObject(V2ResponseModel):
     name: StrictStr = Field(...)
     code: StrictStr = Field(...)
     description: Optional[StrictStr] = Field(...)
-    aggregation_type: Literal[
-        "count_agg", "sum_agg", "max_agg", "unique_count_agg", "weighted_sum_agg", "latest_agg"
-    ] = Field(...)
+    aggregation_type: StrictStr = Field(...)
     weighted_interval: Optional[Literal["seconds"]] = Field(...)
     recurring: StrictBool = Field(...)
     rounding_function: Optional[Literal["round", "ceil", "floor"]] = Field(...)
@@ -2337,7 +2333,7 @@ class SecurityLog(V2ResponseModel):
 
 class WebhookEndpointSigningKeyObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
-    secret_key: StrictStr = Field(...)
+    secret_key: StrictStr = Field(..., repr=False)
     created_at: StrictStr = Field(...)
 
 
