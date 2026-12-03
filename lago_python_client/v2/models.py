@@ -770,9 +770,9 @@ class BillableMetricObject(V2ResponseModel):
     code: StrictStr = Field(...)
     description: Optional[StrictStr] = Field(...)
     aggregation_type: StrictStr = Field(...)
-    weighted_interval: Optional[Literal["seconds"]] = Field(...)
+    weighted_interval: Optional[StrictStr] = Field(...)
     recurring: StrictBool = Field(...)
-    rounding_function: Optional[Literal["round", "ceil", "floor"]] = Field(...)
+    rounding_function: Optional[StrictStr] = Field(...)
     rounding_precision: Optional[StrictInt] = Field(...)
     field_name: Optional[StrictStr] = Field(...)
     expression: Optional[StrictStr] = Field(...)
@@ -792,7 +792,7 @@ class ProductObject(V2ResponseModel):
     deleted_at: Optional[StrictStr] = Field(...)
     product_category_code: Optional[StrictStr] = Field(...)
     billable_metric_code: Optional[StrictStr] = Field(...)
-    product_type: Literal["metered", "fixed"] = Field(...)
+    product_type: StrictStr = Field(...)
     product_category: Optional["ProductCategoryObject"] = None
     billable_metric: Optional["BillableMetricObject"] = None
 
@@ -905,14 +905,12 @@ class RateCardRateObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     code: StrictStr = Field(...)
     rate_card_code: Optional[StrictStr] = Field(...)
-    status: Literal["pending", "active", "terminated"] = Field(...)
-    rate_model: Literal[
-        "standard", "graduated", "package", "percentage", "volume", "graduated_percentage", "custom", "dynamic"
-    ] = Field(...)
+    status: StrictStr = Field(...)
+    rate_model: StrictStr = Field(...)
     rate_properties: "RatePropertiesObject" = Field(...)
     min_amount_cents: StrictInt = Field(...)
     billing_interval_count: StrictInt = Field(...)
-    billing_interval_unit: Literal["day", "week", "month", "year"] = Field(...)
+    billing_interval_unit: StrictStr = Field(...)
     applied_pricing_unit_conversion_rate: Optional[StrictStr] = Field(...)
     effective_from: StrictStr = Field(...)
     created_at: StrictStr = Field(...)
@@ -931,10 +929,10 @@ class RateCardObject(V2ResponseModel):
     product_code: StrictStr = Field(...)
     product_filter_code: Optional[StrictStr] = Field(...)
     currency: StrictStr = Field(...)
-    billing_timing: Literal["arrears", "advance"] = Field(...)
+    billing_timing: StrictStr = Field(...)
     proration: StrictBool = Field(...)
     display_on_invoice: StrictBool = Field(...)
-    regroup_paid_fees: Optional[Literal["invoice"]] = Field(...)
+    regroup_paid_fees: Optional[StrictStr] = Field(...)
     applied_pricing_unit_code: Optional[StrictStr] = Field(...)
     active_rate: Optional["RateCardRateObject"] = None
     rates: Optional[List["RateCardRateObject"]] = None
@@ -1148,13 +1146,11 @@ class PlanAppliedRateCardUpdateInput(V2Model):
 
 class RateOverrideObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
-    rate_model: Literal[
-        "standard", "graduated", "package", "percentage", "volume", "graduated_percentage", "custom", "dynamic"
-    ] = Field(...)
+    rate_model: StrictStr = Field(...)
     rate_properties: "RatePropertiesObject" = Field(...)
     min_amount_cents: StrictInt = Field(...)
     billing_interval_count: Optional[StrictInt] = Field(...)
-    billing_interval_unit: Optional[Literal["day", "week", "month", "year"]] = Field(...)
+    billing_interval_unit: Optional[StrictStr] = Field(...)
     pricing_unit_conversion_rate: Optional[StrictStr] = Field(...)
     deleted_at: Optional[StrictStr] = Field(...)
 
@@ -1244,11 +1240,11 @@ class CustomerObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     billing_entity_code: StrictStr = Field(...)
     external_id: StrictStr = Field(...)
-    account_type: Literal["customer", "partner"] = Field(...)
+    account_type: StrictStr = Field(...)
     name: Optional[StrictStr] = Field(...)
     firstname: Optional[StrictStr] = Field(...)
     lastname: Optional[StrictStr] = Field(...)
-    customer_type: Optional[Literal["company", "individual"]] = Field(...)
+    customer_type: Optional[StrictStr] = Field(...)
     sequential_id: Optional[StrictInt] = Field(...)
     slug: Optional[StrictStr] = Field(...)
     country: Optional[StrictStr] = Field(...)
@@ -1268,7 +1264,7 @@ class CustomerObject(V2ResponseModel):
     timezone: Optional[StrictStr] = Field(...)
     applicable_timezone: StrictStr = Field(...)
     external_salesforce_id: Optional[StrictStr] = Field(...)
-    finalize_zero_amount_invoice: Literal["inherit", "skip", "finalize"] = Field(...)
+    finalize_zero_amount_invoice: StrictStr = Field(...)
     skip_invoice_custom_sections: StrictBool = Field(...)
     invoice_grace_period: Optional[StrictInt] = Field(...)
     periodic_invoice_issuing_date_anchor: Optional[StrictStr] = Field(...)
@@ -1304,8 +1300,8 @@ class ContractObject(V2ResponseModel):
     external_customer_id: StrictStr = Field(...)
     name: Optional[StrictStr] = Field(...)
     plan_code: Optional[StrictStr] = Field(...)
-    status: Literal["draft", "pending", "active", "terminated", "canceled"] = Field(...)
-    billing_time: Literal["calendar", "anniversary"] = Field(...)
+    status: StrictStr = Field(...)
+    billing_time: StrictStr = Field(...)
     consolidate_invoice: StrictBool = Field(...)
     purchase_order_number: Optional[StrictStr] = Field(...)
     billing_anchor_date: Optional[StrictStr] = Field(...)
@@ -1371,15 +1367,13 @@ class RateCardUsageObject(V2ResponseModel):
     product_filter_code: Optional[StrictStr] = Field(...)
     product_filter_name: Optional[StrictStr] = Field(...)
     invoice_display_name: StrictStr = Field(...)
-    product_type: Literal["metered", "fixed"] = Field(...)
+    product_type: StrictStr = Field(...)
     billable_metric_code: Optional[StrictStr] = Field(...)
-    billing_timing: Literal["arrears", "advance"] = Field(...)
+    billing_timing: StrictStr = Field(...)
     rate_phase_code: Optional[StrictStr] = Field(...)
     rate_phase_name: Optional[StrictStr] = Field(...)
-    rate_source: Literal["rate", "phase_override"] = Field(...)
-    rate_model: Literal[
-        "standard", "graduated", "package", "percentage", "volume", "graduated_percentage", "custom", "dynamic"
-    ] = Field(...)
+    rate_source: StrictStr = Field(...)
+    rate_model: StrictStr = Field(...)
     rate_properties: Dict[str, Any] = Field(...)
     units: StrictStr = Field(...)
     events_count: StrictInt = Field(...)
@@ -1429,13 +1423,9 @@ class FeeAppliedTaxObject(V2ResponseModel):
 class InvoiceObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     number: StrictStr = Field(...)
-    invoice_type: Literal[
-        "contract", "advance_fees", "subscription", "add_on", "credit", "one_off", "progressive_billing"
-    ] = Field(...)
-    status: Literal["generating", "draft", "open", "finalized", "voided", "failed", "closed", "pending", "deleted"] = (
-        Field(...)
-    )
-    payment_status: Literal["pending", "succeeded", "failed"] = Field(...)
+    invoice_type: StrictStr = Field(...)
+    status: StrictStr = Field(...)
+    payment_status: StrictStr = Field(...)
     billing_entity_code: StrictStr = Field(...)
     lago_customer_id: Optional[StrictStr] = Field(...)
     external_customer_id: StrictStr = Field(...)
@@ -1470,7 +1460,7 @@ class InvoiceObject(V2ResponseModel):
 class FeeObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     lago_invoice_id: Optional[StrictStr] = Field(...)
-    fee_type: Literal["product"] = Field(...)
+    fee_type: StrictStr = Field(...)
     lago_customer_id: Optional[StrictStr] = Field(...)
     external_customer_id: Optional[StrictStr] = Field(...)
     lago_contract_id: Optional[StrictStr] = Field(...)
@@ -1494,7 +1484,7 @@ class FeeObject(V2ResponseModel):
     product_category_invoice_display_name: Optional[StrictStr] = Field(...)
     product_filter_invoice_display_name: Optional[StrictStr] = Field(...)
     filters: Optional[Dict[str, List[Optional[StrictStr]]]] = Field(...)
-    billing_timing: Literal["advance", "arrears"] = Field(...)
+    billing_timing: StrictStr = Field(...)
     grouped_by: Dict[str, Any] = Field(...)
     currency: StrictStr = Field(...)
     units: StrictStr = Field(...)
@@ -1508,7 +1498,7 @@ class FeeObject(V2ResponseModel):
     total_amount_cents: StrictInt = Field(...)
     amount_details: Dict[str, Any] = Field(...)
     pricing_unit_details: Optional["FeePricingUnitDetailsObject"] = Field(...)
-    payment_status: Literal["pending", "succeeded", "failed", "refunded"] = Field(...)
+    payment_status: StrictStr = Field(...)
     from_datetime: Optional[StrictStr] = Field(...)
     to_datetime: Optional[StrictStr] = Field(...)
     succeeded_at: Optional[StrictStr] = Field(...)
@@ -1553,7 +1543,7 @@ class AppliedInvoiceCustomSectionObject(V2ResponseModel):
 
 class ErrorDetailObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
-    error_code: Literal["not_provided", "tax_error", "tax_voiding_error", "invoice_generation_error"] = Field(...)
+    error_code: StrictStr = Field(...)
     details: Dict[str, Any] = Field(...)
     created_at: StrictStr = Field(...)
     updated_at: StrictStr = Field(...)
@@ -1632,13 +1622,13 @@ class PaymentObject(V2ResponseModel):
     lago_customer_id: StrictStr = Field(...)
     external_customer_id: StrictStr = Field(...)
     lago_payable_id: Optional[StrictStr] = Field(...)
-    payable_type: Literal["Invoice", "PaymentRequest"] = Field(...)
+    payable_type: StrictStr = Field(...)
     lago_invoice_ids: List[StrictStr] = Field(...)
     amount_cents: StrictInt = Field(...)
     currency: StrictStr = Field(...)
     status: StrictStr = Field(...)
-    payment_status: Optional[Literal["pending", "processing", "succeeded", "failed"]] = Field(...)
-    payment_type: Literal["provider", "manual", "x402"] = Field(...)
+    payment_status: Optional[StrictStr] = Field(...)
+    payment_type: StrictStr = Field(...)
     reference: Optional[StrictStr] = Field(...)
     payment_provider_code: Optional[StrictStr] = Field(...)
     payment_provider_type: Optional[StrictStr] = Field(...)
@@ -1676,7 +1666,7 @@ class PaymentRequestObject(V2ResponseModel):
     email: Optional[StrictStr] = Field(...)
     amount_cents: StrictInt = Field(...)
     currency: StrictStr = Field(...)
-    payment_status: Literal["pending", "succeeded", "failed"] = Field(...)
+    payment_status: StrictStr = Field(...)
     lago_invoice_ids: List[StrictStr] = Field(...)
     created_at: StrictStr = Field(...)
     updated_at: StrictStr = Field(...)
@@ -1741,7 +1731,7 @@ class CreditNoteAppliedTaxObject(V2ResponseModel):
 
 class CreditNoteErrorDetailObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
-    error_code: Literal["not_provided", "tax_error", "tax_voiding_error", "invoice_generation_error"] = Field(...)
+    error_code: StrictStr = Field(...)
     details: Dict[str, Any] = Field(...)
 
 
@@ -1754,16 +1744,9 @@ class CreditNoteObject(V2ResponseModel):
     invoice_number: StrictStr = Field(...)
     purchase_order_number: Optional[StrictStr] = Field(...)
     issuing_date: StrictStr = Field(...)
-    credit_status: Optional[Literal["available", "consumed", "voided"]] = Field(...)
-    refund_status: Optional[Literal["pending", "succeeded", "failed"]] = Field(...)
-    reason: Literal[
-        "duplicated_charge",
-        "product_unsatisfactory",
-        "order_change",
-        "order_cancellation",
-        "fraudulent_charge",
-        "other",
-    ] = Field(...)
+    credit_status: Optional[StrictStr] = Field(...)
+    refund_status: Optional[StrictStr] = Field(...)
+    reason: StrictStr = Field(...)
     description: Optional[StrictStr] = Field(...)
     currency: StrictStr = Field(...)
     sub_total_excluding_taxes_amount_cents: StrictInt = Field(...)
@@ -1879,22 +1862,22 @@ class CustomerMetadataObject(V2ResponseModel):
 class IntegrationCustomerObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     external_customer_id: Optional[StrictStr] = Field(...)
-    type: Optional[Literal["netsuite", "anrok", "avalara", "xero", "hubspot", "salesforce"]] = Field(...)
+    type: Optional[StrictStr] = Field(...)
     integration_code: Optional[StrictStr] = Field(...)
     code: Optional[StrictStr] = Field(...)
     is_default: StrictBool = Field(...)
-    category: Optional[Literal["payment", "tax", "accounting", "crm"]] = Field(...)
+    category: Optional[StrictStr] = Field(...)
 
 
 class CustomerEndpointObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     billing_entity_code: StrictStr = Field(...)
     external_id: StrictStr = Field(...)
-    account_type: Literal["customer", "partner"] = Field(...)
+    account_type: StrictStr = Field(...)
     name: Optional[StrictStr] = Field(...)
     firstname: Optional[StrictStr] = Field(...)
     lastname: Optional[StrictStr] = Field(...)
-    customer_type: Optional[Literal["company", "individual"]] = Field(...)
+    customer_type: Optional[StrictStr] = Field(...)
     sequential_id: Optional[StrictInt] = Field(...)
     slug: Optional[StrictStr] = Field(...)
     country: Optional[StrictStr] = Field(...)
@@ -1914,7 +1897,7 @@ class CustomerEndpointObject(V2ResponseModel):
     timezone: Optional[StrictStr] = Field(...)
     applicable_timezone: StrictStr = Field(...)
     external_salesforce_id: Optional[StrictStr] = Field(...)
-    finalize_zero_amount_invoice: Literal["inherit", "skip", "finalize"] = Field(...)
+    finalize_zero_amount_invoice: StrictStr = Field(...)
     skip_invoice_custom_sections: StrictBool = Field(...)
     invoice_grace_period: Optional[StrictInt] = Field(...)
     periodic_invoice_issuing_date_anchor: Optional[StrictStr] = Field(...)
@@ -2023,7 +2006,7 @@ class OrganizationObject(V2ResponseModel):
     name: StrictStr = Field(...)
     slug: StrictStr = Field(...)
     email: Optional[StrictStr] = Field(...)
-    events_store: Literal["clickhouse", "postgres"] = Field(...)
+    events_store: StrictStr = Field(...)
     created_at: StrictStr = Field(...)
     updated_at: StrictStr = Field(...)
 
@@ -2053,7 +2036,7 @@ class BillingEntityObject(V2ResponseModel):
     legal_number: Optional[StrictStr] = Field(...)
     timezone: StrictStr = Field(...)
     email_settings: List[StrictStr] = Field(...)
-    document_numbering: Literal["per_customer", "per_billing_entity"] = Field(...)
+    document_numbering: StrictStr = Field(...)
     document_number_prefix: Optional[StrictStr] = Field(...)
     tax_identification_number: Optional[StrictStr] = Field(...)
     finalize_zero_amount_invoice: StrictBool = Field(...)
@@ -2061,10 +2044,8 @@ class BillingEntityObject(V2ResponseModel):
     invoice_grace_period: StrictInt = Field(...)
     document_locale: StrictStr = Field(...)
     eu_tax_management: Optional[StrictBool] = Field(...)
-    periodic_invoice_issuing_date_anchor: Optional[Literal["current_period_end", "next_period_start"]] = Field(...)
-    periodic_invoice_issuing_date_adjustment: Optional[Literal["keep_anchor", "align_with_finalization_date"]] = Field(
-        ...
-    )
+    periodic_invoice_issuing_date_anchor: Optional[StrictStr] = Field(...)
+    periodic_invoice_issuing_date_adjustment: Optional[StrictStr] = Field(...)
     lago_id: StrictStr = Field(...)
     is_default: StrictBool = Field(...)
     logo_url: Optional[StrictStr] = Field(...)
@@ -2140,9 +2121,9 @@ class BillableMetricEndpointObject(V2ResponseModel):
     code: StrictStr = Field(...)
     description: Optional[StrictStr] = Field(...)
     aggregation_type: StrictStr = Field(...)
-    weighted_interval: Optional[Literal["seconds"]] = Field(...)
+    weighted_interval: Optional[StrictStr] = Field(...)
     recurring: StrictBool = Field(...)
-    rounding_function: Optional[Literal["round", "ceil", "floor"]] = Field(...)
+    rounding_function: Optional[StrictStr] = Field(...)
     rounding_precision: Optional[StrictInt] = Field(...)
     field_name: Optional[StrictStr] = Field(...)
     expression: Optional[StrictStr] = Field(...)
@@ -2291,7 +2272,7 @@ class ActivityLog(V2ResponseModel):
 class ApiLogObject(V2ResponseModel):
     request_id: StrictStr = Field(...)
     client: StrictStr = Field(...)
-    http_method: Literal["get", "post", "put", "delete", "patch"] = Field(...)
+    http_method: StrictStr = Field(...)
     http_status: StrictInt = Field(...)
     request_origin: StrictStr = Field(...)
     request_path: StrictStr = Field(...)
@@ -2341,8 +2322,8 @@ class WebhookEndpointObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     name: Optional[StrictStr] = Field(...)
     webhook_url: StrictStr = Field(...)
-    signature_algo: Literal["standard_webhooks"] = Field(...)
-    event_types: Optional[List["WebhookEventTypeEnum"]] = Field(...)
+    signature_algo: StrictStr = Field(...)
+    event_types: Optional[List[StrictStr]] = Field(...)
     created_at: StrictStr = Field(...)
     updated_at: StrictStr = Field(...)
     signing_keys: Optional[List["WebhookEndpointSigningKeyObject"]] = None

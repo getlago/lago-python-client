@@ -48,7 +48,7 @@ and date and timestamp strings retain their original precision.
 
 Send decimal values as strings, such as `"12.5"`, and dates and timestamps as ISO 8601 strings.
 Dictionary inputs must contain JSON-serializable values; convert `Decimal` and `datetime` objects to strings first.
-Response aggregation types accept strings so legacy metrics remain readable. Input models accept only documented aggregation types.
+Ordinary response enums accept unknown strings so new server values remain readable. Request enums and response discriminators remain strict.
 
 To get only the fields returned by the server:
 
