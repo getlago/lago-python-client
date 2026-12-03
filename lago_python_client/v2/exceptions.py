@@ -21,5 +21,9 @@ class ApiError(LagoApiError):
         super().__init__(status_code, url, response, detail or self.code or f"HTTP {status_code}", headers)
 
 
+class ResponseDecodeError(ApiError):
+    """A successful HTTP response that the client could not decode."""
+
+
 class RateLimitError(LagoRateLimitError, ApiError):
     """A v2 HTTP 429 failure after retries are disabled or exhausted."""

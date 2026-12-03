@@ -6,7 +6,7 @@ import pytest
 
 from lago_python_client import Client as V1Client
 from lago_python_client.exceptions import LagoApiError, LagoRateLimitError
-from lago_python_client.v2 import ApiError, Client, RateLimitError
+from lago_python_client.v2 import ApiError, Client, RateLimitError, ResponseDecodeError
 from lago_python_client.v2.base_client import BaseClient, serialize
 from lago_python_client.v2.base_model import Field, StrictBool, StrictStr, V2Model, V2ResponseModel
 
@@ -122,6 +122,32 @@ def test_non_json_error_body_is_preserved(resource, httpx_mock):
     assert caught.value.response == "Bad gateway"
     assert caught.value.code is None
     assert caught.value.details == []
+
+
+@pytest.mark.parametrize(
+    "response_model,body",
+    [
+        (ItemEnvelope, '{"item": {"name": "Created"}}'),
+        (ItemEnvelope, "<html>Unexpected response</html>"),
+        (None, "<html>Unexpected response</html>"),
+    ],
+)
+def test_successful_response_decode_errors_preserve_http_context_without_retrying(response_model, body, httpx_mock):
+    httpx_mock.add_response(status_code=200, text=body, headers={"x-request-id": "request-123"})
+    resource = BaseClient(Client(max_retries=3, retry_on_rate_limit=True))
+
+    with pytest.raises(ResponseDecodeError) as caught:
+        resource._request("POST", "/items", response_model, input_object={"item": {"name": "Created"}})
+
+    error = caught.value
+    assert isinstance(error, (ApiError, LagoApiError))
+    assert error.status_code == 200
+    assert error.url == "https://api.getlago.com/api/v2/items"
+    assert error.response == body
+    assert error.headers["x-request-id"] == "request-123"
+    assert error.detail == "Could not decode API v2 response"
+    assert isinstance(error.__cause__, ValueError)
+    assert len(httpx_mock.get_requests()) == 1
 
 
 @pytest.mark.parametrize("max_retries,enabled,count", [(3, False, 1), (0, True, 1), (1, True, 2)])

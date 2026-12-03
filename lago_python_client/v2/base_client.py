@@ -15,7 +15,7 @@ from lago_python_client.services.rate_limit import (
 )
 from lago_python_client.services.request import make_headers
 
-from .exceptions import ApiError, RateLimitError
+from .exceptions import ApiError, RateLimitError, ResponseDecodeError
 
 Input = Union[BaseModel, Mapping[str, Any], Sequence[Any]]
 Query = Optional[Union[Mapping[str, Any], Sequence[tuple[str, Any]]]]
@@ -106,10 +106,19 @@ class BaseClient:
             raise self._error(response, ApiError)
         if not response.content.strip():
             return None
-        data = response.json()
-        if response_model is None:
-            return data
-        parsed = response_model.parse_obj(data)
+        try:
+            data = response.json()
+            if response_model is None:
+                return data
+            parsed = response_model.parse_obj(data)
+        except ValueError as error:
+            raise ResponseDecodeError(
+                response.status_code,
+                str(response.request.url),
+                response.text,
+                detail="Could not decode API v2 response",
+                headers=response.headers,
+            ) from error
         if result_key:
             return getattr(parsed, result_key)
         result = dict(parsed.__dict__)
