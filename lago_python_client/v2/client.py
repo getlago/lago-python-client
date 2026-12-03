@@ -11,11 +11,18 @@ from .resources.billable_metric import BillableMetricClient
 from .resources.billing_entity import BillingEntityClient
 from .resources.catalog_plan import CatalogPlanClient
 from .resources.contract import ContractClient
+from .resources.contract_alert import ContractAlertClient
 from .resources.contract_applied_rate_card import ContractAppliedRateCardClient
+from .resources.contract_entitlement import ContractEntitlementClient
 from .resources.contract_rate_phase import ContractRatePhaseClient
+from .resources.contract_wallet import ContractWalletClient
+from .resources.contract_wallet_alert import ContractWalletAlertClient
+from .resources.contract_wallet_transaction import ContractWalletTransactionClient
 from .resources.credit_note import CreditNoteClient
 from .resources.customer import CustomerClient
 from .resources.event import EventClient
+from .resources.feature import FeatureClient
+from .resources.feature_privilege import FeaturePrivilegeClient
 from .resources.fee import FeeClient
 from .resources.invoice import InvoiceClient
 from .resources.organization import OrganizationClient
@@ -23,7 +30,10 @@ from .resources.payment import PaymentClient
 from .resources.payment_receipt import PaymentReceiptClient
 from .resources.payment_request import PaymentRequestClient
 from .resources.plan_applied_rate_card import PlanAppliedRateCardClient
+from .resources.plan_entitlement import PlanEntitlementClient
 from .resources.plan_rate_phase import PlanRatePhaseClient
+from .resources.plan_wallet import PlanWalletClient
+from .resources.plan_wallet_alert import PlanWalletAlertClient
 from .resources.product import ProductClient
 from .resources.product_category import ProductCategoryClient
 from .resources.product_filter import ProductFilterClient
@@ -33,7 +43,7 @@ from .resources.security_log import SecurityLogClient
 from .resources.tax import TaxClient
 from .resources.webhook_endpoint import WebhookEndpointClient
 
-OPENAPI_REVISION = "a63d2a81b6302d2539b64acec9dc94b1f57e1af0"
+OPENAPI_REVISION = "7991669dbcb1b97b6fa841b1e8114efe97d0a9b3"
 
 
 class Client:
@@ -161,6 +171,39 @@ class Client:
     @property
     def webhook_endpoints(self) -> WebhookEndpointClient:
         return WebhookEndpointClient(self)
+
+    @property
+    def features(self) -> FeatureClient:
+        return FeatureClient(self)
+
+    def feature_privileges(self, feature_code: str) -> FeaturePrivilegeClient:
+        return FeaturePrivilegeClient(self, feature_code=feature_code)
+
+    def plan_wallets(self, plan_code: str) -> PlanWalletClient:
+        return PlanWalletClient(self, plan_code=plan_code)
+
+    def contract_wallets(self, contract_external_id: str) -> ContractWalletClient:
+        return ContractWalletClient(self, contract_external_id=contract_external_id)
+
+    def contract_wallet_transactions(
+        self, contract_external_id: str, wallet_code: str
+    ) -> ContractWalletTransactionClient:
+        return ContractWalletTransactionClient(self, contract_external_id=contract_external_id, wallet_code=wallet_code)
+
+    def plan_wallet_alerts(self, plan_code: str, wallet_code: str) -> PlanWalletAlertClient:
+        return PlanWalletAlertClient(self, plan_code=plan_code, wallet_code=wallet_code)
+
+    def contract_wallet_alerts(self, contract_external_id: str, wallet_code: str) -> ContractWalletAlertClient:
+        return ContractWalletAlertClient(self, contract_external_id=contract_external_id, wallet_code=wallet_code)
+
+    def contract_alerts(self, contract_external_id: str) -> ContractAlertClient:
+        return ContractAlertClient(self, contract_external_id=contract_external_id)
+
+    def plan_entitlements(self, plan_code: str) -> PlanEntitlementClient:
+        return PlanEntitlementClient(self, plan_code=plan_code)
+
+    def contract_entitlements(self, contract_external_id: str) -> ContractEntitlementClient:
+        return ContractEntitlementClient(self, contract_external_id=contract_external_id)
 
     @property
     def catalog_plans(self) -> CatalogPlanClient:

@@ -1,4 +1,4 @@
-"""API v2 schemas from OpenAPI a63d2a81b6302d2539b64acec9dc94b1f57e1af0."""
+"""API v2 schemas from OpenAPI 7991669dbcb1b97b6fa841b1e8114efe97d0a9b3."""
 
 from typing import Any, Dict, List, Literal, Optional, Union
 
@@ -115,7 +115,20 @@ WebhookEventTypeEnum = Literal[
     "wallet_transaction.created",
     "wallet_transaction.updated",
     "wallet_transaction.payment_failure",
+    "plan_entitlement.created",
+    "plan_entitlement.updated",
+    "plan_entitlement.deleted",
+    "contract_entitlement.created",
+    "contract_entitlement.updated",
+    "contract_entitlement.deleted",
 ]
+CatalogWalletSelectorObject = Union[
+    "CatalogWalletSelectorObjectVariant1",
+    "CatalogWalletSelectorObjectVariant2",
+    "CatalogWalletSelectorObjectVariant3",
+    "CatalogWalletSelectorObjectVariant4",
+]
+ContractAlertScopeObject = Union["ContractAlertScopeObjectVariant1", "ContractAlertScopeObjectVariant2"]
 
 
 class TaxCreate(V2Model):
@@ -305,6 +318,7 @@ class ContractAppliedRateCardCreate(V2Model):
     units: Optional[StrictStr] = None
     rate_phases: Optional[List["ContractAppliedRateCardCreateRatePhasesItem"]] = None
     billing_anchor_date: Optional[StrictStr] = None
+    billing_scope: Optional[Literal["cycle", "segment"]] = None
 
 
 class ContractAppliedRateCardCreateRatePhasesItem(V2Model):
@@ -318,6 +332,7 @@ class ContractAppliedRateCardCreateRatePhasesItem(V2Model):
 class ContractAppliedRateCardUpdate(V2Model):
     units: Optional[StrictStr] = None
     billing_anchor_date: Optional[StrictStr] = None
+    billing_scope: Optional[Literal["cycle", "segment"]] = None
 
 
 class ContractCreate(V2Model):
@@ -327,7 +342,6 @@ class ContractCreate(V2Model):
     name: Optional[StrictStr] = None
     plan_code: Optional[StrictStr] = None
     status: Optional[Literal["draft"]] = None
-    billing_time: Optional[Literal["calendar", "anniversary"]] = None
     billing_anchor_date: Optional[StrictStr] = None
     started_at: Optional[StrictStr] = None
     ended_at: Optional[StrictStr] = None
@@ -345,7 +359,6 @@ class ContractUpdate(V2Model):
     name: Optional[StrictStr] = None
     status: Optional[Literal["draft", "pending", "active"]] = None
     plan_code: Optional[StrictStr] = None
-    billing_time: Optional[Literal["calendar", "anniversary"]] = None
     billing_anchor_date: Optional[StrictStr] = None
     started_at: Optional[StrictStr] = None
     ended_at: Optional[StrictStr] = None
@@ -450,11 +463,11 @@ class CustomerCreate(V2Model):
     shipping_address: Optional["ShippingAddressInput"] = None
     tax_codes: Optional[List[StrictStr]] = None
     invoice_custom_section_codes: Optional[List[StrictStr]] = None
-    metadata: Optional[List[Union["CustomerCreateMetadataItem", Any]]] = None
+    metadata: Optional[List[Union["CustomerCreateMetadataItemVariant1", Any]]] = None
     integration_customers: Optional[List["CustomerCreateIntegrationCustomersItem"]] = None
 
 
-class CustomerCreateMetadataItem(V2Model):
+class CustomerCreateMetadataItemVariant1(V2Model):
     id: StrictStr = Field(...)
 
 
@@ -508,11 +521,11 @@ class CustomerUpdate(V2Model):
     shipping_address: Optional["ShippingAddressInput"] = None
     tax_codes: Optional[List[StrictStr]] = None
     invoice_custom_section_codes: Optional[List[StrictStr]] = None
-    metadata: Optional[List[Union["CustomerUpdateMetadataItem", Any]]] = None
+    metadata: Optional[List[Union["CustomerUpdateMetadataItemVariant1", Any]]] = None
     integration_customers: Optional[List["CustomerUpdateIntegrationCustomersItem"]] = None
 
 
-class CustomerUpdateMetadataItem(V2Model):
+class CustomerUpdateMetadataItemVariant1(V2Model):
     id: StrictStr = Field(...)
 
 
@@ -659,6 +672,111 @@ class WebhookEndpointUpdate(V2Model):
     webhook_url: Optional[StrictStr] = None
     signature_algo: Optional[Literal["standard_webhooks"]] = None
     event_types: Optional[List[Union["WebhookEventTypeEnum", Literal["*"]]]] = None
+
+
+class FeatureCreate(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    description: Optional[StrictStr] = None
+    privileges: Optional[List["FeaturePrivilegeBaseInput"]] = None
+
+
+class FeatureUpdate(V2Model):
+    name: Optional[StrictStr] = None
+    description: Optional[StrictStr] = None
+
+
+class FeaturePrivilegeCreate(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    value_type: Optional[Literal["integer", "string", "boolean", "select"]] = None
+    select_options: Optional[List[StrictStr]] = None
+
+
+class FeaturePrivilegeUpdate(V2Model):
+    name: Optional[StrictStr] = None
+    select_options: Optional[List[StrictStr]] = None
+
+
+class PlanWalletCreate(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    invoice_display_name: Optional[StrictStr] = None
+    currency: StrictStr = Field(...)
+    tax_application: Optional[Literal["tax_on_consumption", "tax_on_purchase"]] = None
+    priority: Optional[StrictInt] = None
+    top_up_min_amount_cents: Optional[StrictInt] = None
+    top_up_max_amount_cents: Optional[StrictInt] = None
+    tax_codes: Optional[List[StrictStr]] = None
+    applies_to: Optional["CatalogWalletAppliesToInput"] = None
+    metadata: Optional[Dict[str, Optional[StrictStr]]] = None
+
+
+class PlanWalletUpdate(V2Model):
+    code: Optional[StrictStr] = None
+    name: Optional[StrictStr] = None
+    invoice_display_name: Optional[StrictStr] = None
+    currency: Optional[StrictStr] = None
+    tax_application: Optional[Literal["tax_on_consumption", "tax_on_purchase"]] = None
+    priority: Optional[StrictInt] = None
+    top_up_min_amount_cents: Optional[StrictInt] = None
+    top_up_max_amount_cents: Optional[StrictInt] = None
+    tax_codes: Optional[List[StrictStr]] = None
+    applies_to: Optional["CatalogWalletAppliesToInput"] = None
+    metadata: Optional[Dict[str, Optional[StrictStr]]] = None
+
+
+class ContractWalletCreate(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    invoice_display_name: Optional[StrictStr] = None
+    currency: StrictStr = Field(...)
+    tax_application: Optional[Literal["tax_on_consumption", "tax_on_purchase"]] = None
+    priority: Optional[StrictInt] = None
+    top_up_min_amount_cents: Optional[StrictInt] = None
+    top_up_max_amount_cents: Optional[StrictInt] = None
+    tax_codes: Optional[List[StrictStr]] = None
+    applies_to: Optional["CatalogWalletAppliesToInput"] = None
+    metadata: Optional[Dict[str, Optional[StrictStr]]] = None
+
+
+class ContractWalletUpdate(V2Model):
+    code: Optional[StrictStr] = None
+    name: Optional[StrictStr] = None
+    invoice_display_name: Optional[StrictStr] = None
+    currency: Optional[StrictStr] = None
+    tax_application: Optional[Literal["tax_on_consumption", "tax_on_purchase"]] = None
+    priority: Optional[StrictInt] = None
+    top_up_min_amount_cents: Optional[StrictInt] = None
+    top_up_max_amount_cents: Optional[StrictInt] = None
+    tax_codes: Optional[List[StrictStr]] = None
+    applies_to: Optional["CatalogWalletAppliesToInput"] = None
+    metadata: Optional[Dict[str, Optional[StrictStr]]] = None
+
+
+class CatalogWalletAlertCreate(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    alert_type: Literal["balance", "ongoing_balance"] = Field(...)
+    thresholds: List["CatalogWalletAlertThresholdInput"] = Field(...)
+
+
+class CatalogWalletAlertUpdate(V2Model):
+    name: Optional[StrictStr] = None
+    thresholds: Optional[List["CatalogWalletAlertThresholdInput"]] = None
+
+
+class ContractAlertCreate(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    alert_type: Literal["usage_amount", "usage_units"] = Field(...)
+    scope: List["ContractAlertScopeInput"] = Field(...)
+    thresholds: List["AlertThresholdInput"] = Field(...)
+
+
+class ContractAlertUpdate(V2Model):
+    name: Optional[StrictStr] = None
+    thresholds: Optional[List["AlertThresholdInput"]] = None
 
 
 class TaxObject(V2ResponseModel):
@@ -1194,6 +1312,7 @@ class ContractAppliedRateCardObject(V2ResponseModel):
     created_at: StrictStr = Field(...)
     updated_at: StrictStr = Field(...)
     deleted_at: Optional[StrictStr] = Field(...)
+    billing_scope: StrictStr = Field(...)
 
 
 class ContractAppliedRateCardsPaginated(V2ResponseModel):
@@ -1206,6 +1325,7 @@ class ContractAppliedRateCardBaseInput(V2Model):
     units: Optional[StrictStr] = None
     rate_phases: Optional[List["ContractAppliedRateCardBaseInputRatePhasesItem"]] = None
     billing_anchor_date: Optional[StrictStr] = None
+    billing_scope: Optional[Literal["cycle", "segment"]] = None
 
 
 class ContractAppliedRateCardBaseInputRatePhasesItem(V2Model):
@@ -1301,7 +1421,6 @@ class ContractObject(V2ResponseModel):
     name: Optional[StrictStr] = Field(...)
     plan_code: Optional[StrictStr] = Field(...)
     status: StrictStr = Field(...)
-    billing_time: StrictStr = Field(...)
     consolidate_invoice: StrictBool = Field(...)
     purchase_order_number: Optional[StrictStr] = Field(...)
     billing_anchor_date: Optional[StrictStr] = Field(...)
@@ -1331,7 +1450,6 @@ class ContractBaseInput(V2Model):
     name: Optional[StrictStr] = None
     plan_code: Optional[StrictStr] = None
     status: Optional[Literal["draft"]] = None
-    billing_time: Optional[Literal["calendar", "anniversary"]] = None
     billing_anchor_date: Optional[StrictStr] = None
     started_at: Optional[StrictStr] = None
     ended_at: Optional[StrictStr] = None
@@ -1357,6 +1475,16 @@ class ContractUpdateInput(V2Model):
     contract: "ContractUpdate" = Field(...)
 
 
+class RateCardUsageSegmentObject(V2ResponseModel):
+    rate_model: StrictStr = Field(...)
+    rate_properties: Dict[str, Any] = Field(...)
+    units: StrictStr = Field(...)
+    events_count: StrictInt = Field(...)
+    amount_cents: StrictInt = Field(...)
+    from_datetime: StrictStr = Field(...)
+    to_datetime: StrictStr = Field(...)
+
+
 class RateCardUsageObject(V2ResponseModel):
     rate_card_code: StrictStr = Field(...)
     rate_card_name: StrictStr = Field(...)
@@ -1373,13 +1501,12 @@ class RateCardUsageObject(V2ResponseModel):
     rate_phase_code: Optional[StrictStr] = Field(...)
     rate_phase_name: Optional[StrictStr] = Field(...)
     rate_source: StrictStr = Field(...)
-    rate_model: StrictStr = Field(...)
-    rate_properties: Dict[str, Any] = Field(...)
     units: StrictStr = Field(...)
     events_count: StrictInt = Field(...)
     amount_cents: StrictInt = Field(...)
     from_datetime: StrictStr = Field(...)
     to_datetime: StrictStr = Field(...)
+    segments: List["RateCardUsageSegmentObject"] = Field(...)
 
 
 class ContractUsageObject(V2ResponseModel):
@@ -1515,6 +1642,9 @@ class FeeObject(V2ResponseModel):
     rate: Optional["RateCardRateObject"] = None
     contract: Optional["ContractObject"] = None
     customer: Optional["CustomerObject"] = None
+    lago_wallet_id: Optional[StrictStr] = Field(...)
+    wallet_code: Optional[StrictStr] = Field(...)
+    lago_wallet_transaction_id: Optional[StrictStr] = Field(...)
 
 
 class InvoiceAppliedTaxObject(V2ResponseModel):
@@ -1970,11 +2100,11 @@ class CustomerBaseInput(V2Model):
     shipping_address: Optional["ShippingAddressInput"] = None
     tax_codes: Optional[List[StrictStr]] = None
     invoice_custom_section_codes: Optional[List[StrictStr]] = None
-    metadata: Optional[List[Union["CustomerBaseInputMetadataItem", Any]]] = None
+    metadata: Optional[List[Union["CustomerBaseInputMetadataItemVariant1", Any]]] = None
     integration_customers: Optional[List["CustomerBaseInputIntegrationCustomersItem"]] = None
 
 
-class CustomerBaseInputMetadataItem(V2Model):
+class CustomerBaseInputMetadataItemVariant1(V2Model):
     id: StrictStr = Field(...)
 
 
@@ -2353,6 +2483,375 @@ class WebhookEndpointUpdateInput(V2Model):
     webhook_endpoint: "WebhookEndpointUpdate" = Field(...)
 
 
+class FeaturePrivilegeObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    feature_code: StrictStr = Field(...)
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = Field(...)
+    value_type: StrictStr = Field(...)
+    select_options: Optional[List[StrictStr]] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+    deleted_at: Optional[StrictStr] = Field(...)
+
+
+class FeatureObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = Field(...)
+    description: Optional[StrictStr] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+    deleted_at: Optional[StrictStr] = Field(...)
+    privileges: Optional[List["FeaturePrivilegeObject"]] = None
+
+
+class FeaturesPaginated(V2ResponseModel):
+    features: List["FeatureObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
+
+
+class FeaturePrivilegeBaseInput(V2Model):
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = None
+    value_type: Optional[Literal["integer", "string", "boolean", "select"]] = None
+    select_options: Optional[List[StrictStr]] = None
+
+
+class FeatureCreateInput(V2Model):
+    feature: "FeatureCreate" = Field(...)
+
+
+class Feature(V2ResponseModel):
+    feature: "FeatureObject" = Field(...)
+
+
+class FeatureUpdateInput(V2Model):
+    feature: "FeatureUpdate" = Field(...)
+
+
+class FeaturePrivilegesCollection(V2ResponseModel):
+    privileges: List["FeaturePrivilegeObject"] = Field(...)
+
+
+class FeaturePrivilegeCreateInput(V2Model):
+    privilege: "FeaturePrivilegeCreate" = Field(...)
+
+
+class FeaturePrivilege(V2ResponseModel):
+    privilege: "FeaturePrivilegeObject" = Field(...)
+
+
+class FeaturePrivilegeUpdateInput(V2Model):
+    privilege: "FeaturePrivilegeUpdate" = Field(...)
+
+
+class CatalogWalletSelectorObjectVariant1(V2ResponseModel):
+    type: Literal["fee_type"] = Field(...)
+    code: StrictStr = Field(...)
+
+
+class CatalogWalletSelectorObjectVariant2(V2ResponseModel):
+    type: Literal["product_category"] = Field(...)
+    code: StrictStr = Field(...)
+
+
+class CatalogWalletSelectorObjectVariant3(V2ResponseModel):
+    type: Literal["product"] = Field(...)
+    code: StrictStr = Field(...)
+    with_product_filters: StrictBool = Field(...)
+
+
+class CatalogWalletSelectorObjectVariant4(V2ResponseModel):
+    type: Literal["product_filters"] = Field(...)
+    code: StrictStr = Field(...)
+    product_code: StrictStr = Field(...)
+
+
+class CatalogWalletAppliesToObject(V2ResponseModel):
+    include: List["CatalogWalletSelectorObject"] = Field(...)
+
+
+class PlanWalletObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    plan_code: StrictStr = Field(...)
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = Field(...)
+    invoice_display_name: Optional[StrictStr] = Field(...)
+    currency: StrictStr = Field(...)
+    tax_application: StrictStr = Field(...)
+    priority: StrictInt = Field(...)
+    top_up_min_amount_cents: Optional[StrictInt] = Field(...)
+    top_up_max_amount_cents: Optional[StrictInt] = Field(...)
+    applies_to: "CatalogWalletAppliesToObject" = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+    deleted_at: Optional[StrictStr] = Field(...)
+    taxes: Optional[List["TaxObject"]] = None
+    metadata: Optional[Dict[str, Any]] = None
+
+
+class PlanWalletsPaginated(V2ResponseModel):
+    plan_wallets: List["PlanWalletObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
+
+
+class CatalogWalletSelectorInput(V2Model):
+    type: Literal["fee_type", "product_category", "product", "product_filters"] = Field(...)
+    code: StrictStr = Field(...)
+    product_code: Optional[StrictStr] = None
+    with_product_filters: Optional[StrictBool] = None
+
+
+class CatalogWalletAppliesToInput(V2Model):
+    include: Optional[List["CatalogWalletSelectorInput"]] = None
+
+
+class PlanWalletCreateInput(V2Model):
+    plan_wallet: "PlanWalletCreate" = Field(...)
+
+
+class PlanWallet(V2ResponseModel):
+    plan_wallet: "PlanWalletObject" = Field(...)
+
+
+class PlanWalletUpdateInput(V2Model):
+    plan_wallet: "PlanWalletUpdate" = Field(...)
+
+
+class ContractWalletObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    lago_contract_id: StrictStr = Field(...)
+    external_contract_id: StrictStr = Field(...)
+    contract_code: Optional[StrictStr] = Field(...)
+    external_customer_id: StrictStr = Field(...)
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = Field(...)
+    invoice_display_name: Optional[StrictStr] = Field(...)
+    currency: StrictStr = Field(...)
+    tax_application: StrictStr = Field(...)
+    priority: StrictInt = Field(...)
+    top_up_min_amount_cents: Optional[StrictInt] = Field(...)
+    top_up_max_amount_cents: Optional[StrictInt] = Field(...)
+    applies_to: "CatalogWalletAppliesToObject" = Field(...)
+    balance_cents: StrictInt = Field(...)
+    ongoing_balance_cents: StrictInt = Field(...)
+    last_ongoing_balance_sync_at: Optional[StrictStr] = Field(...)
+    terminated_at: Optional[StrictStr] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+    deleted_at: Optional[StrictStr] = Field(...)
+    taxes: Optional[List["TaxObject"]] = None
+    metadata: Optional[Dict[str, Any]] = None
+
+
+class ContractWalletsPaginated(V2ResponseModel):
+    contract_wallets: List["ContractWalletObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
+
+
+class ContractWalletCreateInput(V2Model):
+    contract_wallet: "ContractWalletCreate" = Field(...)
+
+
+class ContractWallet(V2ResponseModel):
+    contract_wallet: "ContractWalletObject" = Field(...)
+
+
+class ContractWalletUpdateInput(V2Model):
+    contract_wallet: "ContractWalletUpdate" = Field(...)
+
+
+class ContractWalletTransactionObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    lago_wallet_id: StrictStr = Field(...)
+    wallet_code: StrictStr = Field(...)
+    lago_invoice_id: Optional[StrictStr] = Field(...)
+    lago_credit_allocation_id: Optional[StrictStr] = Field(...)
+    credit_allocation_code: Optional[StrictStr] = Field(...)
+    direction: StrictStr = Field(...)
+    status: StrictStr = Field(...)
+    reason: StrictStr = Field(...)
+    allocation_type: Optional[StrictStr] = Field(...)
+    currency: StrictStr = Field(...)
+    purchase_amount_cents: Optional[StrictInt] = Field(...)
+    credit_amount_cents: StrictInt = Field(...)
+    remaining_credit_amount_cents: Optional[StrictInt] = Field(...)
+    priority: Optional[StrictInt] = Field(...)
+    settled_at: Optional[StrictStr] = Field(...)
+    failed_at: Optional[StrictStr] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+
+
+class ContractWalletTransactionsPaginated(V2ResponseModel):
+    wallet_transactions: List["ContractWalletTransactionObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
+
+
+class ContractWalletTransaction(V2ResponseModel):
+    wallet_transaction: "ContractWalletTransactionObject" = Field(...)
+
+
+class AlertThresholdObject(V2ResponseModel):
+    code: Optional[StrictStr] = Field(...)
+    value: StrictStr = Field(...)
+    recurring: StrictBool = Field(...)
+    notify_on: List[StrictStr] = Field(...)
+
+
+class CatalogWalletAlertObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    lago_wallet_id: StrictStr = Field(...)
+    wallet_code: StrictStr = Field(...)
+    currency: StrictStr = Field(...)
+    plan_code: Optional[StrictStr] = Field(...)
+    lago_contract_id: Optional[StrictStr] = Field(...)
+    external_contract_id: Optional[StrictStr] = Field(...)
+    contract_code: Optional[StrictStr] = Field(...)
+    external_customer_id: Optional[StrictStr] = Field(...)
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = Field(...)
+    alert_type: StrictStr = Field(...)
+    direction: StrictStr = Field(...)
+    thresholds: List["AlertThresholdObject"] = Field(...)
+    previous_value: Optional[StrictStr] = Field(...)
+    last_processed_at: Optional[StrictStr] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+
+
+class CatalogWalletAlertsCollection(V2ResponseModel):
+    alerts: List["CatalogWalletAlertObject"] = Field(...)
+
+
+class CatalogWalletAlertThresholdInput(V2Model):
+    code: Optional[StrictStr] = None
+    value: Union[StrictInt, StrictStr] = Field(...)
+    recurring: Optional[StrictBool] = None
+    notify_on: Optional[List[Literal["triggered", "resolved"]]] = None
+
+
+class CatalogWalletAlertCreateInput(V2Model):
+    alert: "CatalogWalletAlertCreate" = Field(...)
+
+
+class CatalogWalletAlert(V2ResponseModel):
+    alert: "CatalogWalletAlertObject" = Field(...)
+
+
+class CatalogWalletAlertUpdateInput(V2Model):
+    alert: "CatalogWalletAlertUpdate" = Field(...)
+
+
+class ContractAlertScopeObjectVariant1(V2ResponseModel):
+    type: Literal["contract"] = Field(...)
+    product_code: StrictStr = Field(...)
+    product_filter_codes: List[StrictStr] = Field(...)
+
+
+class ContractAlertScopeObjectVariant2(V2ResponseModel):
+    type: Literal["contract"] = Field(...)
+    product_code: StrictStr = Field(...)
+    with_product_filters: StrictBool = Field(...)
+
+
+class ContractAlertObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    external_contract_id: StrictStr = Field(...)
+    code: StrictStr = Field(...)
+    name: Optional[StrictStr] = Field(...)
+    alert_type: StrictStr = Field(...)
+    scope: List["ContractAlertScopeObject"] = Field(...)
+    direction: StrictStr = Field(...)
+    thresholds: List["AlertThresholdObject"] = Field(...)
+    previous_value: StrictStr = Field(...)
+    last_processed_at: Optional[StrictStr] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+    deleted_at: Optional[StrictStr] = Field(...)
+
+
+class ContractAlertsPaginated(V2ResponseModel):
+    alerts: List["ContractAlertObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
+
+
+class ContractAlertScopeInput(V2Model):
+    type: Literal["contract"] = Field(...)
+    product_code: StrictStr = Field(...)
+    product_filter_codes: Optional[List[StrictStr]] = None
+    with_product_filters: Optional[StrictBool] = None
+
+
+class AlertThresholdInput(V2Model):
+    code: Optional[StrictStr] = None
+    value: Union[Union[StrictInt, StrictFloat], StrictStr] = Field(...)
+    recurring: Optional[StrictBool] = None
+    notify_on: Optional[List[Literal["triggered", "resolved"]]] = None
+
+
+class ContractAlertCreateInput(V2Model):
+    alert: "ContractAlertCreate" = Field(...)
+
+
+class ContractAlert(V2ResponseModel):
+    alert: "ContractAlertObject" = Field(...)
+
+
+class ContractAlertUpdateInput(V2Model):
+    alert: "ContractAlertUpdate" = Field(...)
+
+
+class PlanEntitlementValueObject(V2ResponseModel):
+    privilege_code: StrictStr = Field(...)
+    value: Optional[Union[StrictStr, StrictInt, StrictBool]] = Field(...)
+
+
+class PlanEntitlementObject(V2ResponseModel):
+    lago_id: StrictStr = Field(...)
+    plan_code: Optional[StrictStr] = Field(...)
+    feature_code: StrictStr = Field(...)
+    values: List["PlanEntitlementValueObject"] = Field(...)
+    created_at: StrictStr = Field(...)
+    updated_at: StrictStr = Field(...)
+    deleted_at: Optional[StrictStr] = Field(...)
+
+
+class PlanEntitlementsCollection(V2ResponseModel):
+    plan_entitlements: List["PlanEntitlementObject"] = Field(...)
+
+
+class EntitlementsUpdateInput(V2Model):
+    entitlements: Dict[str, Dict[str, Union[StrictStr, StrictInt, StrictBool]]] = Field(...)
+
+
+class PlanEntitlement(V2ResponseModel):
+    plan_entitlement: "PlanEntitlementObject" = Field(...)
+
+
+class ContractEntitlementValueObject(V2ResponseModel):
+    privilege_code: StrictStr = Field(...)
+    value: Optional[Union[StrictStr, StrictInt, StrictBool]] = Field(...)
+    plan_value: Optional[Union[StrictStr, StrictInt, StrictBool]] = Field(...)
+    source: StrictStr = Field(...)
+
+
+class ContractEntitlementObject(V2ResponseModel):
+    lago_contract_id: StrictStr = Field(...)
+    feature_code: StrictStr = Field(...)
+    source: StrictStr = Field(...)
+    values: List["ContractEntitlementValueObject"] = Field(...)
+
+
+class ContractEntitlementsCollection(V2ResponseModel):
+    entitlements: List["ContractEntitlementObject"] = Field(...)
+
+
+class ContractEntitlement(V2ResponseModel):
+    entitlement: "ContractEntitlementObject" = Field(...)
+
+
 for _model in (
     TaxCreate,
     TaxUpdate,
@@ -2389,10 +2888,10 @@ for _model in (
     CreditNoteUpdate,
     CreditNoteEstimate,
     CustomerCreate,
-    CustomerCreateMetadataItem,
+    CustomerCreateMetadataItemVariant1,
     CustomerCreateIntegrationCustomersItem,
     CustomerUpdate,
-    CustomerUpdateMetadataItem,
+    CustomerUpdateMetadataItemVariant1,
     CustomerUpdateIntegrationCustomersItem,
     OrganizationUpdate,
     BillingEntityCreate,
@@ -2404,6 +2903,18 @@ for _model in (
     EventCreate,
     WebhookEndpointCreate,
     WebhookEndpointUpdate,
+    FeatureCreate,
+    FeatureUpdate,
+    FeaturePrivilegeCreate,
+    FeaturePrivilegeUpdate,
+    PlanWalletCreate,
+    PlanWalletUpdate,
+    ContractWalletCreate,
+    ContractWalletUpdate,
+    CatalogWalletAlertCreate,
+    CatalogWalletAlertUpdate,
+    ContractAlertCreate,
+    ContractAlertUpdate,
     TaxObject,
     CursorPaginationMeta,
     TaxesPaginated,
@@ -2491,6 +3002,7 @@ for _model in (
     ContractCreateInput,
     Contract,
     ContractUpdateInput,
+    RateCardUsageSegmentObject,
     RateCardUsageObject,
     ContractUsageObject,
     ContractUsage,
@@ -2550,7 +3062,7 @@ for _model in (
     CustomersPaginated,
     ShippingAddressInput,
     CustomerBaseInput,
-    CustomerBaseInputMetadataItem,
+    CustomerBaseInputMetadataItemVariant1,
     CustomerBaseInputIntegrationCustomersItem,
     CustomerCreateInput,
     Customer,
@@ -2600,6 +3112,62 @@ for _model in (
     WebhookEndpointCreateInput,
     WebhookEndpoint,
     WebhookEndpointUpdateInput,
+    FeaturePrivilegeObject,
+    FeatureObject,
+    FeaturesPaginated,
+    FeaturePrivilegeBaseInput,
+    FeatureCreateInput,
+    Feature,
+    FeatureUpdateInput,
+    FeaturePrivilegesCollection,
+    FeaturePrivilegeCreateInput,
+    FeaturePrivilege,
+    FeaturePrivilegeUpdateInput,
+    CatalogWalletSelectorObjectVariant1,
+    CatalogWalletSelectorObjectVariant2,
+    CatalogWalletSelectorObjectVariant3,
+    CatalogWalletSelectorObjectVariant4,
+    CatalogWalletAppliesToObject,
+    PlanWalletObject,
+    PlanWalletsPaginated,
+    CatalogWalletSelectorInput,
+    CatalogWalletAppliesToInput,
+    PlanWalletCreateInput,
+    PlanWallet,
+    PlanWalletUpdateInput,
+    ContractWalletObject,
+    ContractWalletsPaginated,
+    ContractWalletCreateInput,
+    ContractWallet,
+    ContractWalletUpdateInput,
+    ContractWalletTransactionObject,
+    ContractWalletTransactionsPaginated,
+    ContractWalletTransaction,
+    AlertThresholdObject,
+    CatalogWalletAlertObject,
+    CatalogWalletAlertsCollection,
+    CatalogWalletAlertThresholdInput,
+    CatalogWalletAlertCreateInput,
+    CatalogWalletAlert,
+    CatalogWalletAlertUpdateInput,
+    ContractAlertScopeObjectVariant1,
+    ContractAlertScopeObjectVariant2,
+    ContractAlertObject,
+    ContractAlertsPaginated,
+    ContractAlertScopeInput,
+    AlertThresholdInput,
+    ContractAlertCreateInput,
+    ContractAlert,
+    ContractAlertUpdateInput,
+    PlanEntitlementValueObject,
+    PlanEntitlementObject,
+    PlanEntitlementsCollection,
+    EntitlementsUpdateInput,
+    PlanEntitlement,
+    ContractEntitlementValueObject,
+    ContractEntitlementObject,
+    ContractEntitlementsCollection,
+    ContractEntitlement,
 ):
     _model.update_forward_refs()
 del _model

@@ -506,7 +506,8 @@
     "next_billing_at": null,
     "created_at": "2022-04-29T08:59:51.123456Z",
     "updated_at": "2022-04-29T08:59:51.123456Z",
-    "deleted_at": null
+    "deleted_at": null,
+    "billing_scope": "cycle"
   },
   "ContractAppliedRateCardsPaginated": {
     "applied_rate_cards": [],
@@ -536,7 +537,8 @@
       "next_billing_at": null,
       "created_at": "2022-04-29T08:59:51.123456Z",
       "updated_at": "2022-04-29T08:59:51.123456Z",
-      "deleted_at": null
+      "deleted_at": null,
+      "billing_scope": "cycle"
     }
   },
   "ContractAppliedRateCardUpdateInput": {
@@ -629,7 +631,6 @@
     "name": "example",
     "plan_code": "standard",
     "status": "pending",
-    "billing_time": "calendar",
     "consolidate_invoice": false,
     "purchase_order_number": "example",
     "billing_anchor_date": null,
@@ -669,7 +670,6 @@
       "name": "example",
       "plan_code": "standard",
       "status": "pending",
-      "billing_time": "calendar",
       "consolidate_invoice": false,
       "purchase_order_number": "example",
       "billing_anchor_date": null,
@@ -688,6 +688,15 @@
       "name": "Annual agreement"
     }
   },
+  "RateCardUsageSegmentObject": {
+    "rate_model": "standard",
+    "rate_properties": {},
+    "units": "1.5",
+    "events_count": 42,
+    "amount_cents": 1000,
+    "from_datetime": "2022-04-29T08:59:51.123456Z",
+    "to_datetime": "2022-04-29T08:59:51.123456Z"
+  },
   "RateCardUsageObject": {
     "rate_card_code": "compute_usd",
     "rate_card_name": "Compute USD",
@@ -704,13 +713,12 @@
     "rate_phase_code": "default",
     "rate_phase_name": "Default",
     "rate_source": "rate",
-    "rate_model": "standard",
-    "rate_properties": {},
     "units": "1.5",
     "events_count": 42,
     "amount_cents": 1000,
     "from_datetime": "2022-04-29T08:59:51.123456Z",
-    "to_datetime": "2022-04-29T08:59:51.123456Z"
+    "to_datetime": "2022-04-29T08:59:51.123456Z",
+    "segments": []
   },
   "ContractUsageObject": {
     "external_contract_id": "contract_123",
@@ -842,7 +850,10 @@
     "refunded_at": null,
     "created_at": "2022-04-29T08:59:51.123456Z",
     "updated_at": "2022-04-29T08:59:51.123456Z",
-    "deleted_at": null
+    "deleted_at": null,
+    "lago_wallet_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "wallet_code": "prepaid",
+    "lago_wallet_transaction_id": "1a901a90-1a90-1a90-1a90-1a901a901a90"
   },
   "InvoiceAppliedTaxObject": {
     "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
@@ -987,7 +998,10 @@
       "refunded_at": null,
       "created_at": "2022-04-29T08:59:51.123456Z",
       "updated_at": "2022-04-29T08:59:51.123456Z",
-      "deleted_at": null
+      "deleted_at": null,
+      "lago_wallet_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "wallet_code": "prepaid",
+      "lago_wallet_transaction_id": "1a901a90-1a90-1a90-1a90-1a901a901a90"
     }
   },
   "FeeBaseInput": {
@@ -1865,6 +1879,469 @@
   "WebhookEndpointUpdateInput": {
     "webhook_endpoint": {
       "name": "Billing webhooks"
+    }
+  },
+  "FeaturePrivilegeObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "feature_code": "analytics",
+    "code": "seats",
+    "name": "Seats",
+    "value_type": "integer",
+    "select_options": [],
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z",
+    "deleted_at": null
+  },
+  "FeatureObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "code": "analytics",
+    "name": "Analytics",
+    "description": "Analytics access.",
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z",
+    "deleted_at": null
+  },
+  "FeaturesPaginated": {
+    "features": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
+  },
+  "FeaturePrivilegeBaseInput": {
+    "code": "seats"
+  },
+  "FeatureCreateInput": {
+    "feature": {
+      "code": "analytics"
+    }
+  },
+  "Feature": {
+    "feature": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "code": "analytics",
+      "name": "Analytics",
+      "description": "Analytics access.",
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z",
+      "deleted_at": null
+    }
+  },
+  "FeatureUpdateInput": {
+    "feature": {
+      "name": "Analytics"
+    }
+  },
+  "FeaturePrivilegesCollection": {
+    "privileges": []
+  },
+  "FeaturePrivilegeCreateInput": {
+    "privilege": {
+      "code": "seats"
+    }
+  },
+  "FeaturePrivilege": {
+    "privilege": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "feature_code": "analytics",
+      "code": "seats",
+      "name": "Seats",
+      "value_type": "integer",
+      "select_options": [],
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z",
+      "deleted_at": null
+    }
+  },
+  "FeaturePrivilegeUpdateInput": {
+    "privilege": {
+      "name": "Seats"
+    }
+  },
+  "CatalogWalletSelectorObject": {
+    "type": "fee_type",
+    "code": "metered"
+  },
+  "CatalogWalletAppliesToObject": {
+    "include": []
+  },
+  "PlanWalletObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "plan_code": "standard",
+    "code": "prepaid",
+    "name": "Prepaid credits",
+    "invoice_display_name": "Prepaid credits",
+    "currency": "USD",
+    "tax_application": "tax_on_consumption",
+    "priority": 50,
+    "top_up_min_amount_cents": 100,
+    "top_up_max_amount_cents": 10000,
+    "applies_to": {
+      "include": []
+    },
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z",
+    "deleted_at": null
+  },
+  "PlanWalletsPaginated": {
+    "plan_wallets": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
+  },
+  "CatalogWalletSelectorInput": {
+    "type": "fee_type",
+    "code": "metered"
+  },
+  "CatalogWalletAppliesToInput": {},
+  "PlanWalletCreateInput": {
+    "plan_wallet": {
+      "code": "prepaid",
+      "currency": "USD"
+    }
+  },
+  "PlanWallet": {
+    "plan_wallet": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "plan_code": "standard",
+      "code": "prepaid",
+      "name": "Prepaid credits",
+      "invoice_display_name": "Prepaid credits",
+      "currency": "USD",
+      "tax_application": "tax_on_consumption",
+      "priority": 50,
+      "top_up_min_amount_cents": 100,
+      "top_up_max_amount_cents": 10000,
+      "applies_to": {
+        "include": []
+      },
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z",
+      "deleted_at": null
+    }
+  },
+  "PlanWalletUpdateInput": {
+    "plan_wallet": {
+      "code": "prepaid"
+    }
+  },
+  "ContractWalletObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "external_contract_id": "contract_123",
+    "contract_code": "default",
+    "external_customer_id": "customer_123",
+    "code": "prepaid",
+    "name": "Prepaid credits",
+    "invoice_display_name": "Prepaid credits",
+    "currency": "USD",
+    "tax_application": "tax_on_consumption",
+    "priority": 50,
+    "top_up_min_amount_cents": 100,
+    "top_up_max_amount_cents": 10000,
+    "applies_to": {
+      "include": []
+    },
+    "balance_cents": 1000,
+    "ongoing_balance_cents": 900,
+    "last_ongoing_balance_sync_at": null,
+    "terminated_at": null,
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z",
+    "deleted_at": null
+  },
+  "ContractWalletsPaginated": {
+    "contract_wallets": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
+  },
+  "ContractWalletCreateInput": {
+    "contract_wallet": {
+      "code": "prepaid",
+      "currency": "USD"
+    }
+  },
+  "ContractWallet": {
+    "contract_wallet": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "external_contract_id": "contract_123",
+      "contract_code": "default",
+      "external_customer_id": "customer_123",
+      "code": "prepaid",
+      "name": "Prepaid credits",
+      "invoice_display_name": "Prepaid credits",
+      "currency": "USD",
+      "tax_application": "tax_on_consumption",
+      "priority": 50,
+      "top_up_min_amount_cents": 100,
+      "top_up_max_amount_cents": 10000,
+      "applies_to": {
+        "include": []
+      },
+      "balance_cents": 1000,
+      "ongoing_balance_cents": 900,
+      "last_ongoing_balance_sync_at": null,
+      "terminated_at": null,
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z",
+      "deleted_at": null
+    }
+  },
+  "ContractWalletUpdateInput": {
+    "contract_wallet": {
+      "code": "prepaid"
+    }
+  },
+  "ContractWalletTransactionObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "lago_wallet_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "wallet_code": "prepaid",
+    "lago_invoice_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "lago_credit_allocation_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "credit_allocation_code": "monthly",
+    "direction": "inbound",
+    "status": "settled",
+    "reason": "top_up",
+    "allocation_type": "billing_cycle",
+    "currency": "USD",
+    "purchase_amount_cents": 1000,
+    "credit_amount_cents": 1000,
+    "remaining_credit_amount_cents": 500,
+    "priority": 50,
+    "settled_at": null,
+    "failed_at": null,
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z"
+  },
+  "ContractWalletTransactionsPaginated": {
+    "wallet_transactions": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
+  },
+  "ContractWalletTransaction": {
+    "wallet_transaction": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "lago_wallet_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "wallet_code": "prepaid",
+      "lago_invoice_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "lago_credit_allocation_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "credit_allocation_code": "monthly",
+      "direction": "inbound",
+      "status": "settled",
+      "reason": "top_up",
+      "allocation_type": "billing_cycle",
+      "currency": "USD",
+      "purchase_amount_cents": 1000,
+      "credit_amount_cents": 1000,
+      "remaining_credit_amount_cents": 500,
+      "priority": 50,
+      "settled_at": null,
+      "failed_at": null,
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z"
+    }
+  },
+  "AlertThresholdObject": {
+    "code": "warning",
+    "value": "12.5",
+    "recurring": false,
+    "notify_on": []
+  },
+  "CatalogWalletAlertObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "lago_wallet_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "wallet_code": "prepaid",
+    "currency": "USD",
+    "plan_code": "standard",
+    "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "external_contract_id": "contract_123",
+    "contract_code": "default",
+    "external_customer_id": "customer_123",
+    "code": "low_balance",
+    "name": "Low balance",
+    "alert_type": "balance",
+    "direction": "decreasing",
+    "thresholds": [],
+    "previous_value": "12.5",
+    "last_processed_at": null,
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z"
+  },
+  "CatalogWalletAlertsCollection": {
+    "alerts": []
+  },
+  "CatalogWalletAlertThresholdInput": {
+    "value": "100.0"
+  },
+  "CatalogWalletAlertCreateInput": {
+    "alert": {
+      "code": "low_balance",
+      "alert_type": "balance",
+      "thresholds": [
+        {
+          "value": "100.0"
+        }
+      ]
+    }
+  },
+  "CatalogWalletAlert": {
+    "alert": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "lago_wallet_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "wallet_code": "prepaid",
+      "currency": "USD",
+      "plan_code": "standard",
+      "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "external_contract_id": "contract_123",
+      "contract_code": "default",
+      "external_customer_id": "customer_123",
+      "code": "low_balance",
+      "name": "Low balance",
+      "alert_type": "balance",
+      "direction": "decreasing",
+      "thresholds": [],
+      "previous_value": "12.5",
+      "last_processed_at": null,
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z"
+    }
+  },
+  "CatalogWalletAlertUpdateInput": {
+    "alert": {
+      "name": "Low balance"
+    }
+  },
+  "ContractAlertScopeObject": {
+    "type": "contract",
+    "product_code": "api_requests",
+    "product_filter_codes": [
+      "eu"
+    ]
+  },
+  "ContractAlertObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "external_contract_id": "contract_123",
+    "code": "usage_warning",
+    "name": "Usage warning",
+    "alert_type": "usage_amount",
+    "scope": [],
+    "direction": "increasing",
+    "thresholds": [],
+    "previous_value": "12.5",
+    "last_processed_at": null,
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z",
+    "deleted_at": null
+  },
+  "ContractAlertsPaginated": {
+    "alerts": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
+  },
+  "ContractAlertScopeInput": {
+    "type": "contract",
+    "product_code": "api_requests"
+  },
+  "AlertThresholdInput": {
+    "value": "100.0"
+  },
+  "ContractAlertCreateInput": {
+    "alert": {
+      "code": "usage_warning",
+      "alert_type": "usage_amount",
+      "scope": [],
+      "thresholds": [
+        {
+          "value": "100.0"
+        }
+      ]
+    }
+  },
+  "ContractAlert": {
+    "alert": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "external_contract_id": "contract_123",
+      "code": "usage_warning",
+      "name": "Usage warning",
+      "alert_type": "usage_amount",
+      "scope": [],
+      "direction": "increasing",
+      "thresholds": [],
+      "previous_value": "12.5",
+      "last_processed_at": null,
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z",
+      "deleted_at": null
+    }
+  },
+  "ContractAlertUpdateInput": {
+    "alert": {
+      "name": "Usage warning"
+    }
+  },
+  "PlanEntitlementValueObject": {
+    "privilege_code": "seats",
+    "value": 10
+  },
+  "PlanEntitlementObject": {
+    "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "plan_code": "standard",
+    "feature_code": "analytics",
+    "values": [],
+    "created_at": "2022-04-29T08:59:51.123456Z",
+    "updated_at": "2022-04-29T08:59:51.123456Z",
+    "deleted_at": null
+  },
+  "PlanEntitlementsCollection": {
+    "plan_entitlements": []
+  },
+  "EntitlementsUpdateInput": {
+    "entitlements": {
+      "analytics": {
+        "seats": 10
+      }
+    }
+  },
+  "PlanEntitlement": {
+    "plan_entitlement": {
+      "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "plan_code": "standard",
+      "feature_code": "analytics",
+      "values": [],
+      "created_at": "2022-04-29T08:59:51.123456Z",
+      "updated_at": "2022-04-29T08:59:51.123456Z",
+      "deleted_at": null
+    }
+  },
+  "ContractEntitlementValueObject": {
+    "privilege_code": "seats",
+    "value": 10,
+    "plan_value": 10,
+    "source": "plan"
+  },
+  "ContractEntitlementObject": {
+    "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+    "feature_code": "analytics",
+    "source": "plan",
+    "values": []
+  },
+  "ContractEntitlementsCollection": {
+    "entitlements": []
+  },
+  "ContractEntitlement": {
+    "entitlement": {
+      "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
+      "feature_code": "analytics",
+      "source": "plan",
+      "values": []
     }
   }
 }

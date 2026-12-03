@@ -1,7 +1,7 @@
 # API v2 (beta)
 
-The Python client supports the 156 operations in the [v2 OpenAPI specification at commit
-`a63d2a8`](https://github.com/getlago/lago-openapi/blob/a63d2a81b6302d2539b64acec9dc94b1f57e1af0/openapi-v2.yaml).
+The Python client supports the 210 operations in the [v2 OpenAPI specification at commit
+`7991669`](https://github.com/getlago/lago-openapi/blob/7991669dbcb1b97b6fa841b1e8114efe97d0a9b3/openapi-v2.yaml).
 
 ## Configure the client
 
@@ -230,3 +230,27 @@ Run the v2 unit tests:
 python -m pip install '.[test,lint]'
 python -m pytest tests/v2
 ```
+
+## Features, entitlements, wallets, and alerts
+
+```python
+client.features.find("analytics", {"expands": ["privileges"]})
+client.feature_privileges("analytics").find_all()
+client.plan_entitlements("standard").replace({"analytics": {"seats": 10}})
+client.contract_entitlements("contract-123").update({"analytics": {"seats": 20}}, options={"contract_code": "annual"})
+wallet = client.contract_wallets("contract-123").create(
+    models.ContractWalletCreate(code="prepaid", currency="USD"),
+    options={"contract_code": "annual"},
+)
+client.contract_wallet_transactions("contract-123", "prepaid").find_all({"contract_code": "annual"})
+```
+
+Entitlement `replace` and `update` accept a dictionary of feature codes to privilege values and return a list of entitlements.
+
+Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
+Wallet operations require catalog wallets to be enabled for the organization.
+Contract alerts and plan/contract wallet alerts have separate resource accessors. Contract usage alerts monitor all contract versions sharing an external identifier; they do not accept `contract_code`.
+Privilege, entitlement, and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, and contract-alert lists use cursor pagination.
+
+Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
+Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).
