@@ -237,9 +237,7 @@ python -m pytest tests/v2
 client.features.find("analytics", {"expands": ["privileges"]})
 client.feature_privileges("analytics").find_all()
 client.plan_entitlements("standard").replace({"analytics": {"seats": 10}})
-client.contract_entitlements("contract-123").update(
-    {"analytics": {"seats": 20}}, options={"contract_code": "annual"}
-)
+client.contract_entitlements("contract-123").update({"analytics": {"seats": 20}}, options={"contract_code": "annual"})
 wallet = client.contract_wallets("contract-123").create(
     models.ContractWalletCreate(code="prepaid", currency="USD"),
     options={"contract_code": "annual"},
