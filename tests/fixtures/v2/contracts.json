@@ -1,6 +1,6 @@
 {
-  "openapi_revision": "a63d2a81b6302d2539b64acec9dc94b1f57e1af0",
-  "openapi_sha256": "71eee96af78dfcb1ec697d77212b60a8852a2d7626a24ee4716a996db0ae643a",
+  "openapi_revision": "7991669dbcb1b97b6fa841b1e8114efe97d0a9b3",
+  "openapi_sha256": "3c7c2afd2fa5d0ee72cada3542dec3e4d7ae0221c0365b3fe4c09ad984c37f12",
   "operations": [
     {
       "operation_id": "findAllTaxes",
@@ -2692,6 +2692,1032 @@
       "response_schema": "WebhookEndpoint",
       "response_root": "webhook_endpoint",
       "query": {}
+    },
+    {
+      "operation_id": "findAllFeatures",
+      "resource": "features",
+      "action": "find_all",
+      "parents": [],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/features",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "FeaturesPaginated",
+      "response_root": null,
+      "query": {}
+    },
+    {
+      "operation_id": "createFeature",
+      "resource": "features",
+      "action": "create",
+      "parents": [],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/features",
+      "request_schema": "FeatureCreateInput",
+      "request_root": "feature",
+      "response_schema": "Feature",
+      "response_root": "feature",
+      "query": {}
+    },
+    {
+      "operation_id": "findFeature",
+      "resource": "features",
+      "action": "find",
+      "parents": [],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/features/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "Feature",
+      "response_root": "feature",
+      "query": {}
+    },
+    {
+      "operation_id": "updateFeature",
+      "resource": "features",
+      "action": "update",
+      "parents": [],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/features/{code}",
+      "request_schema": "FeatureUpdateInput",
+      "request_root": "feature",
+      "response_schema": "Feature",
+      "response_root": "feature",
+      "query": {}
+    },
+    {
+      "operation_id": "patchFeature",
+      "resource": "features",
+      "action": "patch",
+      "parents": [],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/features/{code}",
+      "request_schema": "FeatureUpdateInput",
+      "request_root": "feature",
+      "response_schema": "Feature",
+      "response_root": "feature",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyFeature",
+      "resource": "features",
+      "action": "destroy",
+      "parents": [],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/features/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "Feature",
+      "response_root": "feature",
+      "query": {}
+    },
+    {
+      "operation_id": "findAllFeaturePrivileges",
+      "resource": "feature_privileges",
+      "action": "find_all",
+      "parents": [
+        "feature_code"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/features/{feature_code}/privileges",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "FeaturePrivilegesCollection",
+      "response_root": null,
+      "query": {}
+    },
+    {
+      "operation_id": "createFeaturePrivilege",
+      "resource": "feature_privileges",
+      "action": "create",
+      "parents": [
+        "feature_code"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/features/{feature_code}/privileges",
+      "request_schema": "FeaturePrivilegeCreateInput",
+      "request_root": "privilege",
+      "response_schema": "FeaturePrivilege",
+      "response_root": "privilege",
+      "query": {}
+    },
+    {
+      "operation_id": "findFeaturePrivilege",
+      "resource": "feature_privileges",
+      "action": "find",
+      "parents": [
+        "feature_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/features/{feature_code}/privileges/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "FeaturePrivilege",
+      "response_root": "privilege",
+      "query": {}
+    },
+    {
+      "operation_id": "updateFeaturePrivilege",
+      "resource": "feature_privileges",
+      "action": "update",
+      "parents": [
+        "feature_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/features/{feature_code}/privileges/{code}",
+      "request_schema": "FeaturePrivilegeUpdateInput",
+      "request_root": "privilege",
+      "response_schema": "FeaturePrivilege",
+      "response_root": "privilege",
+      "query": {}
+    },
+    {
+      "operation_id": "patchFeaturePrivilege",
+      "resource": "feature_privileges",
+      "action": "patch",
+      "parents": [
+        "feature_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/features/{feature_code}/privileges/{code}",
+      "request_schema": "FeaturePrivilegeUpdateInput",
+      "request_root": "privilege",
+      "response_schema": "FeaturePrivilege",
+      "response_root": "privilege",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyFeaturePrivilege",
+      "resource": "feature_privileges",
+      "action": "destroy",
+      "parents": [
+        "feature_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/features/{feature_code}/privileges/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "FeaturePrivilege",
+      "response_root": "privilege",
+      "query": {}
+    },
+    {
+      "operation_id": "findAllPlanWallets",
+      "resource": "plan_wallets",
+      "action": "find_all",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/plans/{plan_code}/wallets",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanWalletsPaginated",
+      "response_root": null,
+      "query": {}
+    },
+    {
+      "operation_id": "createPlanWallet",
+      "resource": "plan_wallets",
+      "action": "create",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/plans/{plan_code}/wallets",
+      "request_schema": "PlanWalletCreateInput",
+      "request_root": "plan_wallet",
+      "response_schema": "PlanWallet",
+      "response_root": "plan_wallet",
+      "query": {}
+    },
+    {
+      "operation_id": "findPlanWallet",
+      "resource": "plan_wallets",
+      "action": "find",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/plans/{plan_code}/wallets/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanWallet",
+      "response_root": "plan_wallet",
+      "query": {}
+    },
+    {
+      "operation_id": "updatePlanWallet",
+      "resource": "plan_wallets",
+      "action": "update",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/plans/{plan_code}/wallets/{code}",
+      "request_schema": "PlanWalletUpdateInput",
+      "request_root": "plan_wallet",
+      "response_schema": "PlanWallet",
+      "response_root": "plan_wallet",
+      "query": {}
+    },
+    {
+      "operation_id": "patchPlanWallet",
+      "resource": "plan_wallets",
+      "action": "patch",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/plans/{plan_code}/wallets/{code}",
+      "request_schema": "PlanWalletUpdateInput",
+      "request_root": "plan_wallet",
+      "response_schema": "PlanWallet",
+      "response_root": "plan_wallet",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyPlanWallet",
+      "resource": "plan_wallets",
+      "action": "destroy",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/plans/{plan_code}/wallets/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanWallet",
+      "response_root": "plan_wallet",
+      "query": {}
+    },
+    {
+      "operation_id": "findAllContractWallets",
+      "resource": "contract_wallets",
+      "action": "find_all",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/wallets",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractWalletsPaginated",
+      "response_root": null,
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "createContractWallet",
+      "resource": "contract_wallets",
+      "action": "create",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/contracts/{contract_external_id}/wallets",
+      "request_schema": "ContractWalletCreateInput",
+      "request_root": "contract_wallet",
+      "response_schema": "ContractWallet",
+      "response_root": "contract_wallet",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "findContractWallet",
+      "resource": "contract_wallets",
+      "action": "find",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/wallets/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractWallet",
+      "response_root": "contract_wallet",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "updateContractWallet",
+      "resource": "contract_wallets",
+      "action": "update",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/contracts/{contract_external_id}/wallets/{code}",
+      "request_schema": "ContractWalletUpdateInput",
+      "request_root": "contract_wallet",
+      "response_schema": "ContractWallet",
+      "response_root": "contract_wallet",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "patchContractWallet",
+      "resource": "contract_wallets",
+      "action": "patch",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/contracts/{contract_external_id}/wallets/{code}",
+      "request_schema": "ContractWalletUpdateInput",
+      "request_root": "contract_wallet",
+      "response_schema": "ContractWallet",
+      "response_root": "contract_wallet",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "destroyContractWallet",
+      "resource": "contract_wallets",
+      "action": "destroy",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/contracts/{contract_external_id}/wallets/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractWallet",
+      "response_root": "contract_wallet",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "findAllContractWalletTransactions",
+      "resource": "contract_wallet_transactions",
+      "action": "find_all",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/transactions",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractWalletTransactionsPaginated",
+      "response_root": null,
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "findContractWalletTransaction",
+      "resource": "contract_wallet_transactions",
+      "action": "find",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [
+        "id"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/transactions/{id}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractWalletTransaction",
+      "response_root": "wallet_transaction",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "findAllPlanWalletAlerts",
+      "resource": "plan_wallet_alerts",
+      "action": "find_all",
+      "parents": [
+        "plan_code",
+        "wallet_code"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/plans/{plan_code}/wallets/{wallet_code}/alerts",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "CatalogWalletAlertsCollection",
+      "response_root": null,
+      "query": {}
+    },
+    {
+      "operation_id": "createPlanWalletAlert",
+      "resource": "plan_wallet_alerts",
+      "action": "create",
+      "parents": [
+        "plan_code",
+        "wallet_code"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/plans/{plan_code}/wallets/{wallet_code}/alerts",
+      "request_schema": "CatalogWalletAlertCreateInput",
+      "request_root": "alert",
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "findPlanWalletAlert",
+      "resource": "plan_wallet_alerts",
+      "action": "find",
+      "parents": [
+        "plan_code",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/plans/{plan_code}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "updatePlanWalletAlert",
+      "resource": "plan_wallet_alerts",
+      "action": "update",
+      "parents": [
+        "plan_code",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/plans/{plan_code}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": "CatalogWalletAlertUpdateInput",
+      "request_root": "alert",
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "patchPlanWalletAlert",
+      "resource": "plan_wallet_alerts",
+      "action": "patch",
+      "parents": [
+        "plan_code",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/plans/{plan_code}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": "CatalogWalletAlertUpdateInput",
+      "request_root": "alert",
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyPlanWalletAlert",
+      "resource": "plan_wallet_alerts",
+      "action": "destroy",
+      "parents": [
+        "plan_code",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/plans/{plan_code}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "findAllContractWalletAlerts",
+      "resource": "contract_wallet_alerts",
+      "action": "find_all",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/alerts",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "CatalogWalletAlertsCollection",
+      "response_root": null,
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "createContractWalletAlert",
+      "resource": "contract_wallet_alerts",
+      "action": "create",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/alerts",
+      "request_schema": "CatalogWalletAlertCreateInput",
+      "request_root": "alert",
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "findContractWalletAlert",
+      "resource": "contract_wallet_alerts",
+      "action": "find",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "updateContractWalletAlert",
+      "resource": "contract_wallet_alerts",
+      "action": "update",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": "CatalogWalletAlertUpdateInput",
+      "request_root": "alert",
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "patchContractWalletAlert",
+      "resource": "contract_wallet_alerts",
+      "action": "patch",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": "CatalogWalletAlertUpdateInput",
+      "request_root": "alert",
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "destroyContractWalletAlert",
+      "resource": "contract_wallet_alerts",
+      "action": "destroy",
+      "parents": [
+        "contract_external_id",
+        "wallet_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/contracts/{contract_external_id}/wallets/{wallet_code}/alerts/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "CatalogWalletAlert",
+      "response_root": "alert",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "findAllContractAlerts",
+      "resource": "contract_alerts",
+      "action": "find_all",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/alerts",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractAlertsPaginated",
+      "response_root": null,
+      "query": {}
+    },
+    {
+      "operation_id": "createContractAlert",
+      "resource": "contract_alerts",
+      "action": "create",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/contracts/{contract_external_id}/alerts",
+      "request_schema": "ContractAlertCreateInput",
+      "request_root": "alert",
+      "response_schema": "ContractAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "findContractAlert",
+      "resource": "contract_alerts",
+      "action": "find",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/alerts/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "updateContractAlert",
+      "resource": "contract_alerts",
+      "action": "update",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PUT",
+      "path": "/contracts/{contract_external_id}/alerts/{code}",
+      "request_schema": "ContractAlertUpdateInput",
+      "request_root": "alert",
+      "response_schema": "ContractAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "patchContractAlert",
+      "resource": "contract_alerts",
+      "action": "patch",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/contracts/{contract_external_id}/alerts/{code}",
+      "request_schema": "ContractAlertUpdateInput",
+      "request_root": "alert",
+      "response_schema": "ContractAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyContractAlert",
+      "resource": "contract_alerts",
+      "action": "destroy",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/contracts/{contract_external_id}/alerts/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractAlert",
+      "response_root": "alert",
+      "query": {}
+    },
+    {
+      "operation_id": "findAllPlanEntitlements",
+      "resource": "plan_entitlements",
+      "action": "find_all",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/plans/{plan_code}/entitlements",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanEntitlementsCollection",
+      "response_root": null,
+      "query": {}
+    },
+    {
+      "operation_id": "replacePlanEntitlements",
+      "resource": "plan_entitlements",
+      "action": "replace",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "POST",
+      "path": "/plans/{plan_code}/entitlements",
+      "request_schema": "EntitlementsUpdateInput",
+      "request_root": "entitlements",
+      "response_schema": "PlanEntitlementsCollection",
+      "response_root": "plan_entitlements",
+      "query": {}
+    },
+    {
+      "operation_id": "updatePlanEntitlements",
+      "resource": "plan_entitlements",
+      "action": "update",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/plans/{plan_code}/entitlements",
+      "request_schema": "EntitlementsUpdateInput",
+      "request_root": "entitlements",
+      "response_schema": "PlanEntitlementsCollection",
+      "response_root": "plan_entitlements",
+      "query": {}
+    },
+    {
+      "operation_id": "findPlanEntitlement",
+      "resource": "plan_entitlements",
+      "action": "find",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "GET",
+      "path": "/plans/{plan_code}/entitlements/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanEntitlement",
+      "response_root": "plan_entitlement",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyPlanEntitlement",
+      "resource": "plan_entitlements",
+      "action": "destroy",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/plans/{plan_code}/entitlements/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanEntitlement",
+      "response_root": "plan_entitlement",
+      "query": {}
+    },
+    {
+      "operation_id": "destroyPlanEntitlementPrivilege",
+      "resource": "plan_entitlements",
+      "action": "destroy_privilege",
+      "parents": [
+        "plan_code"
+      ],
+      "ids": [
+        "code",
+        "privilege_code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "PlanEntitlement",
+      "response_root": "plan_entitlement",
+      "query": {}
+    },
+    {
+      "operation_id": "findAllContractEntitlements",
+      "resource": "contract_entitlements",
+      "action": "find_all",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [],
+      "body_first": false,
+      "http": "GET",
+      "path": "/contracts/{contract_external_id}/entitlements",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractEntitlementsCollection",
+      "response_root": null,
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "updateContractEntitlements",
+      "resource": "contract_entitlements",
+      "action": "update",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [],
+      "body_first": true,
+      "http": "PATCH",
+      "path": "/contracts/{contract_external_id}/entitlements",
+      "request_schema": "EntitlementsUpdateInput",
+      "request_root": "entitlements",
+      "response_schema": "ContractEntitlementsCollection",
+      "response_root": "entitlements",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "destroyContractEntitlement",
+      "resource": "contract_entitlements",
+      "action": "destroy",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/contracts/{contract_external_id}/entitlements/{code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractEntitlement",
+      "response_root": "entitlement",
+      "query": {
+        "contract_code": "annual + default"
+      }
+    },
+    {
+      "operation_id": "destroyContractEntitlementPrivilege",
+      "resource": "contract_entitlements",
+      "action": "destroy_privilege",
+      "parents": [
+        "contract_external_id"
+      ],
+      "ids": [
+        "code",
+        "privilege_code"
+      ],
+      "body_first": false,
+      "http": "DELETE",
+      "path": "/contracts/{contract_external_id}/entitlements/{code}/privileges/{privilege_code}",
+      "request_schema": null,
+      "request_root": null,
+      "response_schema": "ContractEntitlement",
+      "response_root": "entitlement",
+      "query": {
+        "contract_code": "annual + default"
+      }
     }
   ]
 }

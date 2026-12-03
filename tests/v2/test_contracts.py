@@ -15,8 +15,8 @@ SAMPLES = json.loads((FIXTURES / "schema_samples.json").read_text())
 
 def test_pinned_operation_coverage():
     assert CONTRACTS["openapi_revision"] == OPENAPI_REVISION
-    assert len(CONTRACTS["operations"]) == 156
-    assert len(SAMPLES) == 188
+    assert len(CONTRACTS["operations"]) == 210
+    assert len(SAMPLES) == 241
 
 
 @pytest.mark.parametrize("name", SAMPLES, ids=list(SAMPLES))

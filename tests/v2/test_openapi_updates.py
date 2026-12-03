@@ -63,9 +63,7 @@ def test_contract_response_requires_the_code_key():
     [
         operation
         for operation in CONTRACTS["operations"]
-        if operation["path"].startswith("/contracts/")
-        and operation["http"] != "GET"
-        and operation["action"] != "publish"
+        if "contract_code" in operation["query"] and operation["http"] != "GET" and operation["action"] != "publish"
     ],
     ids=lambda operation: operation["operation_id"],
 )
