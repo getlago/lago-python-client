@@ -60,6 +60,7 @@ class FeeResponse(BaseResponseModel):
     precise_amount: Optional[str]
     precise_total_amount: Optional[str]
     precise_coupons_amount_cents: Optional[str]
+    progressive_billing_credit_amount_cents: Optional[int]
     taxes_precise_amount: Optional[str]
     total_amount_currency: Optional[str]
     units: Optional[str]

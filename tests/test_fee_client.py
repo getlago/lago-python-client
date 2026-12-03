@@ -31,6 +31,7 @@ def test_valid_find_fee_request(httpx_mock: HTTPXMock):
     assert response.self_billed is False
     assert response.event_transaction_id == "transaction_1234567890"
     assert response.precise_coupons_amount_cents == "0.0"
+    assert response.progressive_billing_credit_amount_cents == 0
     assert response.item.invoice_display_name == charge_invoice_display_name
     assert response.presentation_breakdowns.__root__[0].presentation_by["team"] == "engineering"
     assert response.presentation_breakdowns.__root__[0].units == "10.0"

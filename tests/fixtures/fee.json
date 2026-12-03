@@ -32,6 +32,7 @@
     "sub_total_excluding_taxes_amount_cents": 120,
     "sub_total_excluding_taxes_precise_amount_cents": "120.00",
     "precise_coupons_amount_cents": "0.0",
+    "progressive_billing_credit_amount_cents": 0,
     "events_count": 10,
     "pricing_unit_details": {
       "lago_pricing_unit_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
