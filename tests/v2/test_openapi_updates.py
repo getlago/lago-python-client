@@ -145,3 +145,30 @@ def test_applied_rate_card_product_identifiers_are_preserved(model):
     assert card.product_code == "storage"
     assert card.product_filter_code is None
     assert "product_filter_code" in card.__fields_set__
+
+
+@pytest.mark.parametrize(
+    "model",
+    [
+        models.CustomerCreateIntegrationCustomersItem,
+        models.CustomerUpdateIntegrationCustomersItem,
+        models.CustomerBaseInputIntegrationCustomersItem,
+    ],
+)
+def test_integration_customers_accept_quickbooks(model):
+    link = model(integration_type="quickbooks", integration_code="qb_main", external_customer_id="58")
+    assert serialize(link)["integration_type"] == "quickbooks"
+    with pytest.raises(ValueError, match="integration_type"):
+        model(integration_type="unknown_provider")
+
+
+def test_customer_create_sends_a_quickbooks_link():
+    customer = models.CustomerCreate(
+        external_id="customer-1",
+        integration_customers=[
+            {"integration_type": "quickbooks", "integration_code": "qb_main", "sync_with_provider": True}
+        ],
+    )
+    assert serialize(customer)["integration_customers"] == [
+        {"integration_type": "quickbooks", "integration_code": "qb_main", "sync_with_provider": True}
+    ]
