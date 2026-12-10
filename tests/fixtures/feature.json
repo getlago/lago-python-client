@@ -1,0 +1,24 @@
+{
+  "feature": {
+    "code": "seats",
+    "name": "Number of seats",
+    "description": "Number of users of the account",
+    "privileges": [
+      {
+        "code": "max",
+        "name": "Maximum",
+        "value_type": "integer",
+        "config": {}
+      },
+      {
+        "code": "provider",
+        "name": "SSO Provider",
+        "value_type": "select",
+        "config": {
+          "select_options": ["google", "okta"]
+        }
+      }
+    ],
+    "created_at": "2025-07-17T12:34:35Z"
+  }
+}
