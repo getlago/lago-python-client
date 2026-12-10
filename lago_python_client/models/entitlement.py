@@ -1,6 +1,19 @@
 from typing import Any, Dict, List, Optional
 
+from lago_python_client.base_model import BaseModel
+
 from ..base_model import BaseResponseModel
+
+
+class Entitlement(BaseModel):
+    """Feature entitlement payload: feature code -> privilege values."""
+
+    feature_code: str
+    values: Optional[Dict[str, Any]]
+
+
+class Entitlements(BaseModel):
+    __root__: Dict[str, Optional[Dict[str, Any]]]
 
 
 class PlanEntitlementPrivilegeResponse(BaseResponseModel):

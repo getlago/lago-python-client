@@ -18,6 +18,7 @@ from .customers.payments_client import CustomerPaymentsClient
 from .customers.subscriptions_client import CustomerSubscriptionsClient
 from .customers.wallets_client import CustomerWalletsClient
 from .events.clients import EventClient
+from .features.clients import FeatureClient
 from .fees.clients import FeeClient
 from .functools_ext import callable_cached_property
 from .gross_revenues.clients import GrossRevenueClient
@@ -34,12 +35,14 @@ from .payment_requests.clients import PaymentRequestClient
 from .payments.clients import PaymentClient
 from .plans.charges_client import PlanChargesClient
 from .plans.clients import PlanClient
+from .plans.entitlements_client import PlanEntitlementsClient
 from .plans.fixed_charges_client import PlanFixedChargesClient
 from .quote_versions.clients import QuoteVersionClient
 from .quotes.clients import QuoteClient
 from .services.rate_limit import RateLimitCallback, RateLimitRetryConfig
 from .subscriptions.charges_client import SubscriptionChargesClient
 from .subscriptions.clients import SubscriptionClient
+from .subscriptions.entitlements_client import SubscriptionEntitlementsClient
 from .subscriptions.fixed_charges_client import SubscriptionFixedChargesClient
 from .taxes.clients import TaxClient
 from .usages.clients import UsageClient
@@ -169,6 +172,10 @@ class Client:
         return self._create_client(FeeClient, self.base_api_url, self.api_key)
 
     @callable_cached_property
+    def features(self) -> FeatureClient:
+        return self._create_client(FeatureClient, self.base_api_url, self.api_key)
+
+    @callable_cached_property
     def gross_revenues(self) -> GrossRevenueClient:
         return self._create_client(GrossRevenueClient, self.base_api_url, self.api_key)
 
@@ -229,6 +236,10 @@ class Client:
         return self._create_client(PlanFixedChargesClient, self.base_api_url, self.api_key)
 
     @callable_cached_property
+    def plan_entitlements(self) -> PlanEntitlementsClient:
+        return self._create_client(PlanEntitlementsClient, self.base_api_url, self.api_key)
+
+    @callable_cached_property
     def quotes(self) -> QuoteClient:
         return self._create_client(QuoteClient, self.base_api_url, self.api_key)
 
@@ -247,6 +258,10 @@ class Client:
     @callable_cached_property
     def subscription_fixed_charges(self) -> SubscriptionFixedChargesClient:
         return self._create_client(SubscriptionFixedChargesClient, self.base_api_url, self.api_key)
+
+    @callable_cached_property
+    def subscription_entitlements(self) -> SubscriptionEntitlementsClient:
+        return self._create_client(SubscriptionEntitlementsClient, self.base_api_url, self.api_key)
 
     @callable_cached_property
     def taxes(self) -> TaxClient:
