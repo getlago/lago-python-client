@@ -77,7 +77,8 @@ def test_contract_writes_keep_positional_timeout_and_optional_selector(operation
     httpx_mock.add_response(json=SAMPLES[operation["response_schema"]])
     arguments = [identifiers[name] for name in operation["ids"]]
     if operation["request_schema"]:
-        arguments.insert(0, SAMPLES[operation["request_schema"]][operation["request_root"]])
+        body = SAMPLES[operation["request_schema"]]
+        arguments.insert(0, body[operation["request_root"]] if operation["request_root"] else body)
     arguments.append(httpx.Timeout(7.0))
 
     getattr(resource, operation["action"])(*arguments, **({"options": options} if options is not None else {}))
