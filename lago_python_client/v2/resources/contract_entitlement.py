@@ -1,29 +1,35 @@
 """ContractEntitlement operations from the pinned OpenAPI v2 specification."""
 
-from typing import Any, Mapping, Optional
+from typing import Any, Mapping, Optional, Union
 
 import httpx
 
 from .. import models
-from ..base_client import DEFAULT_TIMEOUT, BaseClient, Input, Query
-
-PATH = "/contracts/{contract_external_id}/entitlements"
-ENTITLEMENT_PATH = PATH + "/{feature_code}"
-VALUE_PATH = ENTITLEMENT_PATH + "/values/{privilege_code}"
+from ..base_client import DEFAULT_TIMEOUT, BaseClient, Query
 
 
 class ContractEntitlementClient(BaseClient):
     def find_all(self, options: Query = None, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT) -> Mapping[str, Any]:
         """GET /contracts/{contract_external_id}/entitlements."""
-        return self._request("GET", PATH, models.ContractEntitlementsCollection, options=options, timeout=timeout)
+        return self._request(
+            "GET",
+            "/contracts/{contract_external_id}/entitlements",
+            models.ContractEntitlementsCollection,
+            options=options,
+            timeout=timeout,
+        )
 
     def create(
-        self, input_object: Input, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT, *, options: Query = None
+        self,
+        input_object: Union[models.EntitlementCreate, Mapping[str, Any]],
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+        *,
+        options: Query = None,
     ) -> models.ContractEntitlementObject:
         """POST /contracts/{contract_external_id}/entitlements."""
         return self._request(
             "POST",
-            PATH,
+            "/contracts/{contract_external_id}/entitlements",
             models.ContractEntitlement,
             input_object=input_object,
             body_root="entitlement",
@@ -38,7 +44,7 @@ class ContractEntitlementClient(BaseClient):
         """GET /contracts/{contract_external_id}/entitlements/{feature_code}."""
         return self._request(
             "GET",
-            ENTITLEMENT_PATH,
+            "/contracts/{contract_external_id}/entitlements/{feature_code}",
             models.ContractEntitlement,
             result_key="entitlement",
             options=options,
@@ -52,7 +58,7 @@ class ContractEntitlementClient(BaseClient):
         """DELETE /contracts/{contract_external_id}/entitlements/{feature_code}."""
         return self._request(
             "DELETE",
-            ENTITLEMENT_PATH,
+            "/contracts/{contract_external_id}/entitlements/{feature_code}",
             models.ContractEntitlement,
             result_key="entitlement",
             options=options,
@@ -62,7 +68,7 @@ class ContractEntitlementClient(BaseClient):
 
     def update_value(
         self,
-        input_object: Input,
+        input_object: Union[models.ContractEntitlementValueInput, Mapping[str, Any]],
         feature_code: str,
         privilege_code: str,
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
@@ -73,11 +79,21 @@ class ContractEntitlementClient(BaseClient):
 
         A `None` value removes the plan value for this contract.
         """
-        return self._set_value("PUT", input_object, feature_code, privilege_code, timeout, options)
+        return self._request(
+            "PUT",
+            "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}",
+            models.ContractEntitlement,
+            input_object=input_object,
+            result_key="entitlement",
+            options=options,
+            timeout=timeout,
+            feature_code=feature_code,
+            privilege_code=privilege_code,
+        )
 
     def patch_value(
         self,
-        input_object: Input,
+        input_object: Union[models.ContractEntitlementValueInput, Mapping[str, Any]],
         feature_code: str,
         privilege_code: str,
         timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
@@ -85,7 +101,17 @@ class ContractEntitlementClient(BaseClient):
         options: Query = None,
     ) -> models.ContractEntitlementObject:
         """PATCH /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}."""
-        return self._set_value("PATCH", input_object, feature_code, privilege_code, timeout, options)
+        return self._request(
+            "PATCH",
+            "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}",
+            models.ContractEntitlement,
+            input_object=input_object,
+            result_key="entitlement",
+            options=options,
+            timeout=timeout,
+            feature_code=feature_code,
+            privilege_code=privilege_code,
+        )
 
     def destroy_value(
         self,
@@ -101,29 +127,8 @@ class ContractEntitlementClient(BaseClient):
         """
         return self._request(
             "DELETE",
-            VALUE_PATH,
+            "/contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}",
             models.ContractEntitlement,
-            result_key="entitlement",
-            options=options,
-            timeout=timeout,
-            feature_code=feature_code,
-            privilege_code=privilege_code,
-        )
-
-    def _set_value(
-        self,
-        method: str,
-        input_object: Input,
-        feature_code: str,
-        privilege_code: str,
-        timeout: Optional[httpx.Timeout],
-        options: Query,
-    ) -> models.ContractEntitlementObject:
-        return self._request(
-            method,
-            VALUE_PATH,
-            models.ContractEntitlement,
-            input_object=input_object,
             result_key="entitlement",
             options=options,
             timeout=timeout,
