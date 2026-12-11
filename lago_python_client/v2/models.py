@@ -2819,7 +2819,7 @@ class PlanEntitlementObject(V2ResponseModel):
 
 
 class PlanEntitlementsCollection(V2ResponseModel):
-    entitlements: List["PlanEntitlementObject"] = Field(...)
+    plan_entitlements: List["PlanEntitlementObject"] = Field(...)
 
 
 class EntitlementCreateValue(V2Model):
@@ -2845,7 +2845,7 @@ class ContractEntitlementValueInput(V2Model):
 
 
 class PlanEntitlement(V2ResponseModel):
-    entitlement: "PlanEntitlementObject" = Field(...)
+    plan_entitlement: "PlanEntitlementObject" = Field(...)
 
 
 class ContractEntitlementValueObject(V2ResponseModel):
@@ -2863,11 +2863,11 @@ class ContractEntitlementObject(V2ResponseModel):
 
 
 class ContractEntitlementsCollection(V2ResponseModel):
-    entitlements: List["ContractEntitlementObject"] = Field(...)
+    contract_entitlements: List["ContractEntitlementObject"] = Field(...)
 
 
 class ContractEntitlement(V2ResponseModel):
-    entitlement: "ContractEntitlementObject" = Field(...)
+    contract_entitlement: "ContractEntitlementObject" = Field(...)
 
 
 for _model in (

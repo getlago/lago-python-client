@@ -2301,7 +2301,7 @@
     "deleted_at": null
   },
   "PlanEntitlementsCollection": {
-    "entitlements": []
+    "plan_entitlements": []
   },
   "EntitlementCreateValue": {
     "privilege_code": "provider",
@@ -2334,7 +2334,7 @@
     "value": 20
   },
   "PlanEntitlement": {
-    "entitlement": {
+    "plan_entitlement": {
       "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
       "plan_code": "standard",
       "feature_code": "analytics",
@@ -2357,10 +2357,10 @@
     "values": []
   },
   "ContractEntitlementsCollection": {
-    "entitlements": []
+    "contract_entitlements": []
   },
   "ContractEntitlement": {
-    "entitlement": {
+    "contract_entitlement": {
       "lago_contract_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
       "feature_code": "analytics",
       "source": "plan",

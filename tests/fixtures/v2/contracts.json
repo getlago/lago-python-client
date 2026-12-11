@@ -3560,7 +3560,7 @@
       "request_schema": "EntitlementCreateInput",
       "request_root": "entitlement",
       "response_schema": "PlanEntitlement",
-      "response_root": "entitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
@@ -3579,7 +3579,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "entitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
@@ -3598,7 +3598,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "entitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
@@ -3618,7 +3618,7 @@
       "request_schema": "PlanEntitlementValueInput",
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "entitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
@@ -3638,7 +3638,7 @@
       "request_schema": "PlanEntitlementValueInput",
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "entitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
@@ -3658,7 +3658,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "entitlement",
+      "response_root": "plan_entitlement",
       "query": {}
     },
     {
@@ -3694,7 +3694,7 @@
       "request_schema": "EntitlementCreateInput",
       "request_root": "entitlement",
       "response_schema": "ContractEntitlement",
-      "response_root": "entitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
@@ -3715,7 +3715,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "ContractEntitlement",
-      "response_root": "entitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
@@ -3736,7 +3736,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "ContractEntitlement",
-      "response_root": "entitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
@@ -3758,7 +3758,7 @@
       "request_schema": "ContractEntitlementValueInput",
       "request_root": null,
       "response_schema": "ContractEntitlement",
-      "response_root": "entitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
@@ -3780,7 +3780,7 @@
       "request_schema": "ContractEntitlementValueInput",
       "request_root": null,
       "response_schema": "ContractEntitlement",
-      "response_root": "entitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
@@ -3802,7 +3802,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "ContractEntitlement",
-      "response_root": "entitlement",
+      "response_root": "contract_entitlement",
       "query": {
         "contract_code": "annual + default"
       }
