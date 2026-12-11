@@ -2301,7 +2301,7 @@
     "deleted_at": null
   },
   "PlanEntitlementsCollection": {
-    "plan_entitlements": []
+    "entitlements": []
   },
   "EntitlementCreateValue": {
     "privilege_code": "provider",
@@ -2334,7 +2334,7 @@
     "value": 20
   },
   "PlanEntitlement": {
-    "plan_entitlement": {
+    "entitlement": {
       "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",
       "plan_code": "standard",
       "feature_code": "analytics",

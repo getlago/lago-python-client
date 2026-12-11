@@ -75,7 +75,7 @@ def test_existing_webhook_algorithms_and_entitlement_events(algorithm):
     assert serialize(endpoint) == sample
 
 
-@pytest.mark.parametrize("owner,key", [("plan", "plan_entitlement"), ("contract", "entitlement")])
+@pytest.mark.parametrize("owner,key", [("plan", "entitlement"), ("contract", "entitlement")])
 def test_entitlement_create_wraps_one_feature(owner, key, httpx_mock):
     sample = SAMPLES["PlanEntitlement" if owner == "plan" else "ContractEntitlement"]
     httpx_mock.add_response(method="POST", json=sample)

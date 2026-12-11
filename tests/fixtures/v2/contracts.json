@@ -3560,7 +3560,7 @@
       "request_schema": "EntitlementCreateInput",
       "request_root": "entitlement",
       "response_schema": "PlanEntitlement",
-      "response_root": "plan_entitlement",
+      "response_root": "entitlement",
       "query": {}
     },
     {
@@ -3579,7 +3579,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "plan_entitlement",
+      "response_root": "entitlement",
       "query": {}
     },
     {
@@ -3598,7 +3598,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "plan_entitlement",
+      "response_root": "entitlement",
       "query": {}
     },
     {
@@ -3618,7 +3618,7 @@
       "request_schema": "PlanEntitlementValueInput",
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "plan_entitlement",
+      "response_root": "entitlement",
       "query": {}
     },
     {
@@ -3638,7 +3638,7 @@
       "request_schema": "PlanEntitlementValueInput",
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "plan_entitlement",
+      "response_root": "entitlement",
       "query": {}
     },
     {
@@ -3658,7 +3658,7 @@
       "request_schema": null,
       "request_root": null,
       "response_schema": "PlanEntitlement",
-      "response_root": "plan_entitlement",
+      "response_root": "entitlement",
       "query": {}
     },
     {
