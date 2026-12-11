@@ -2822,8 +2822,26 @@ class PlanEntitlementsCollection(V2ResponseModel):
     plan_entitlements: List["PlanEntitlementObject"] = Field(...)
 
 
-class EntitlementsUpdateInput(V2Model):
-    entitlements: Dict[str, Dict[str, Union[StrictStr, StrictInt, StrictBool]]] = Field(...)
+class EntitlementCreateValue(V2Model):
+    privilege_code: StrictStr = Field(...)
+    value: Union[StrictStr, StrictInt, StrictBool] = Field(...)
+
+
+class EntitlementCreate(V2Model):
+    feature_code: StrictStr = Field(...)
+    values: Optional[List["EntitlementCreateValue"]] = None
+
+
+class EntitlementCreateInput(V2Model):
+    entitlement: "EntitlementCreate" = Field(...)
+
+
+class PlanEntitlementValueInput(V2Model):
+    value: Union[StrictStr, StrictInt, StrictBool] = Field(...)
+
+
+class ContractEntitlementValueInput(V2Model):
+    value: Optional[Union[StrictStr, StrictInt, StrictBool]] = Field(...)
 
 
 class PlanEntitlement(V2ResponseModel):
@@ -3162,7 +3180,11 @@ for _model in (
     PlanEntitlementValueObject,
     PlanEntitlementObject,
     PlanEntitlementsCollection,
-    EntitlementsUpdateInput,
+    EntitlementCreateValue,
+    EntitlementCreate,
+    EntitlementCreateInput,
+    PlanEntitlementValueInput,
+    ContractEntitlementValueInput,
     PlanEntitlement,
     ContractEntitlementValueObject,
     ContractEntitlementObject,

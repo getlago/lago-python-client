@@ -2303,12 +2303,35 @@
   "PlanEntitlementsCollection": {
     "plan_entitlements": []
   },
-  "EntitlementsUpdateInput": {
-    "entitlements": {
-      "analytics": {
-        "seats": 10
+  "EntitlementCreateValue": {
+    "privilege_code": "provider",
+    "value": "okta"
+  },
+  "EntitlementCreate": {
+    "feature_code": "sso",
+    "values": [
+      {
+        "privilege_code": "provider",
+        "value": "okta"
       }
+    ]
+  },
+  "EntitlementCreateInput": {
+    "entitlement": {
+      "feature_code": "sso",
+      "values": [
+        {
+          "privilege_code": "provider",
+          "value": "okta"
+        }
+      ]
     }
+  },
+  "PlanEntitlementValueInput": {
+    "value": 10
+  },
+  "ContractEntitlementValueInput": {
+    "value": 20
   },
   "PlanEntitlement": {
     "plan_entitlement": {

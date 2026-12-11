@@ -75,15 +75,33 @@ def test_existing_webhook_algorithms_and_entitlement_events(algorithm):
     assert serialize(endpoint) == sample
 
 
-@pytest.mark.parametrize("owner,action,method", [("plan", "replace", "POST"), ("contract", "update", "PATCH")])
-def test_entitlement_maps_are_wrapped_once(owner, action, method, httpx_mock):
-    key = "plan_entitlements" if owner == "plan" else "entitlements"
-    httpx_mock.add_response(method=method, json={key: []})
-    attributes = {"analytics": {"seats": 10, "sso": False}}
+@pytest.mark.parametrize("owner,key", [("plan", "plan_entitlement"), ("contract", "entitlement")])
+def test_entitlement_create_wraps_one_feature(owner, key, httpx_mock):
+    sample = SAMPLES["PlanEntitlement" if owner == "plan" else "ContractEntitlement"]
+    httpx_mock.add_response(method="POST", json=sample)
     resource = getattr(Client(), owner + "_entitlements")("standard" if owner == "plan" else "contract-1")
-    result = getattr(resource, action)(attributes)
-    assert result == []
-    assert json.loads(httpx_mock.get_request().content) == {"entitlements": attributes}
+    attributes = models.EntitlementCreate(
+        feature_code="sso", values=[models.EntitlementCreateValue(privilege_code="seats", value=10)]
+    )
+    result = resource.create(attributes)
+    assert serialize(result) == sample[key]
+    assert json.loads(httpx_mock.get_request().content) == {
+        "entitlement": {"feature_code": "sso", "values": [{"privilege_code": "seats", "value": 10}]}
+    }
+
+
+def test_contract_entitlement_value_sends_explicit_null(httpx_mock):
+    httpx_mock.add_response(method="PUT", json=SAMPLES["ContractEntitlement"])
+    resource = Client().contract_entitlements("contract-1")
+    resource.update_value(models.ContractEntitlementValueInput(value=None), "analytics", "seats")
+    request = httpx_mock.get_request()
+    assert request.url.path == "/api/v2/contracts/contract-1/entitlements/analytics/values/seats"
+    assert json.loads(request.content) == {"value": None}
+
+
+def test_plan_entitlement_value_rejects_null():
+    with pytest.raises(ValueError):
+        models.PlanEntitlementValueInput(value=None)
 
 
 def test_contract_responses_do_not_require_removed_billing_time():

@@ -236,8 +236,17 @@ python -m pytest tests/v2
 ```python
 client.features.find("analytics", {"expands": ["privileges"]})
 client.feature_privileges("analytics").find_all()
-client.plan_entitlements("standard").replace({"analytics": {"seats": 10}})
-client.contract_entitlements("contract-123").update({"analytics": {"seats": 20}}, options={"contract_code": "annual"})
+client.plan_entitlements("standard").create(
+    models.EntitlementCreate(
+        feature_code="analytics",
+        values=[models.EntitlementCreateValue(privilege_code="seats", value=10)],
+    )
+)
+client.plan_entitlements("standard").update_value(models.PlanEntitlementValueInput(value=20), "analytics", "seats")
+client.contract_entitlements("contract-123").update_value(
+    models.ContractEntitlementValueInput(value=None), "analytics", "seats", options={"contract_code": "annual"}
+)
+client.contract_entitlements("contract-123").destroy_value("analytics", "seats", options={"contract_code": "annual"})
 wallet = client.contract_wallets("contract-123").create(
     models.ContractWalletCreate(code="prepaid", currency="USD"),
     options={"contract_code": "annual"},
@@ -245,7 +254,11 @@ wallet = client.contract_wallets("contract-123").create(
 client.contract_wallet_transactions("contract-123", "prepaid").find_all({"contract_code": "annual"})
 ```
 
-Entitlement `replace` and `update` accept a dictionary of feature codes to privilege values and return a list of entitlements.
+Entitlement `create` grants one feature with the values of its privileges and returns that entitlement.
+`update_value` and `patch_value` set the value of one privilege, and `destroy_value` removes it. On a contract,
+a `None` value removes the plan value for that contract, and `destroy_value` makes the value follow the plan again.
+The entitlement operations follow the [lago-openapi `dbf0c07`](https://github.com/getlago/lago-openapi/blob/dbf0c07b78/openapi-v2.yaml)
+revision.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.

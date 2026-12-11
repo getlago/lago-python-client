@@ -1,11 +1,11 @@
 """PlanEntitlement operations from the pinned OpenAPI v2 specification."""
 
-from typing import Any, List, Mapping, Optional
+from typing import Any, Mapping, Optional
 
 import httpx
 
 from .. import models
-from ..base_client import DEFAULT_TIMEOUT, BaseClient, Query
+from ..base_client import DEFAULT_TIMEOUT, BaseClient, Input, Query
 
 
 class PlanEntitlementClient(BaseClient):
@@ -19,69 +19,96 @@ class PlanEntitlementClient(BaseClient):
             timeout=timeout,
         )
 
-    def replace(
-        self, input_object: Mapping[str, Mapping[str, Any]], timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
-    ) -> List[models.PlanEntitlementObject]:
+    def create(
+        self, input_object: Input, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
+    ) -> models.PlanEntitlementObject:
         """POST /plans/{plan_code}/entitlements."""
         return self._request(
             "POST",
             "/plans/{plan_code}/entitlements",
-            models.PlanEntitlementsCollection,
+            models.PlanEntitlement,
             input_object=input_object,
-            body_root="entitlements",
-            result_key="plan_entitlements",
-            timeout=timeout,
-        )
-
-    def update(
-        self, input_object: Mapping[str, Mapping[str, Any]], timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
-    ) -> List[models.PlanEntitlementObject]:
-        """PATCH /plans/{plan_code}/entitlements."""
-        return self._request(
-            "PATCH",
-            "/plans/{plan_code}/entitlements",
-            models.PlanEntitlementsCollection,
-            input_object=input_object,
-            body_root="entitlements",
-            result_key="plan_entitlements",
+            body_root="entitlement",
+            result_key="plan_entitlement",
             timeout=timeout,
         )
 
     def find(
-        self, code: str, options: Query = None, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
+        self, feature_code: str, options: Query = None, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
     ) -> models.PlanEntitlementObject:
-        """GET /plans/{plan_code}/entitlements/{code}."""
+        """GET /plans/{plan_code}/entitlements/{feature_code}."""
         return self._request(
             "GET",
-            "/plans/{plan_code}/entitlements/{code}",
+            "/plans/{plan_code}/entitlements/{feature_code}",
             models.PlanEntitlement,
             result_key="plan_entitlement",
             options=options,
             timeout=timeout,
-            code=code,
+            feature_code=feature_code,
         )
 
-    def destroy(self, code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT) -> models.PlanEntitlementObject:
-        """DELETE /plans/{plan_code}/entitlements/{code}."""
-        return self._request(
-            "DELETE",
-            "/plans/{plan_code}/entitlements/{code}",
-            models.PlanEntitlement,
-            result_key="plan_entitlement",
-            timeout=timeout,
-            code=code,
-        )
-
-    def destroy_privilege(
-        self, code: str, privilege_code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
+    def destroy(
+        self, feature_code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
     ) -> models.PlanEntitlementObject:
-        """DELETE /plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}."""
+        """DELETE /plans/{plan_code}/entitlements/{feature_code}."""
         return self._request(
             "DELETE",
-            "/plans/{plan_code}/entitlements/{code}/privileges/{privilege_code}",
+            "/plans/{plan_code}/entitlements/{feature_code}",
             models.PlanEntitlement,
             result_key="plan_entitlement",
             timeout=timeout,
-            code=code,
+            feature_code=feature_code,
+        )
+
+    def update_value(
+        self,
+        input_object: Input,
+        feature_code: str,
+        privilege_code: str,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+    ) -> models.PlanEntitlementObject:
+        """PUT /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}."""
+        return self._set_value("PUT", input_object, feature_code, privilege_code, timeout)
+
+    def patch_value(
+        self,
+        input_object: Input,
+        feature_code: str,
+        privilege_code: str,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
+    ) -> models.PlanEntitlementObject:
+        """PATCH /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}."""
+        return self._set_value("PATCH", input_object, feature_code, privilege_code, timeout)
+
+    def destroy_value(
+        self, feature_code: str, privilege_code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
+    ) -> models.PlanEntitlementObject:
+        """DELETE /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}."""
+        return self._request(
+            "DELETE",
+            "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
+            models.PlanEntitlement,
+            result_key="plan_entitlement",
+            timeout=timeout,
+            feature_code=feature_code,
+            privilege_code=privilege_code,
+        )
+
+    def _set_value(
+        self,
+        method: str,
+        input_object: Input,
+        feature_code: str,
+        privilege_code: str,
+        timeout: Optional[httpx.Timeout],
+    ) -> models.PlanEntitlementObject:
+        return self._request(
+            method,
+            "/plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}",
+            models.PlanEntitlement,
+            input_object=input_object,
+            result_key="plan_entitlement",
+            timeout=timeout,
+            feature_code=feature_code,
             privilege_code=privilege_code,
         )
