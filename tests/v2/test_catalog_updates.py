@@ -76,14 +76,37 @@ def test_existing_webhook_algorithms_and_entitlement_events(algorithm):
 
 
 @pytest.mark.parametrize("owner,action,method", [("plan", "replace", "POST"), ("contract", "update", "PATCH")])
-def test_entitlement_maps_are_wrapped_once(owner, action, method, httpx_mock):
-    key = "plan_entitlements" if owner == "plan" else "entitlements"
+def test_deprecated_entitlement_maps_warn_and_wrap_once(owner, action, method, httpx_mock):
+    key = "plan_entitlements" if owner == "plan" else "contract_entitlements"
     httpx_mock.add_response(method=method, json={key: []})
     attributes = {"analytics": {"seats": 10, "sso": False}}
     resource = getattr(Client(), owner + "_entitlements")("standard" if owner == "plan" else "contract-1")
-    result = getattr(resource, action)(attributes)
+    with pytest.warns(DeprecationWarning):
+        result = getattr(resource, action)(attributes)
     assert result == []
     assert json.loads(httpx_mock.get_request().content) == {"entitlements": attributes}
+
+
+@pytest.mark.parametrize(
+    "owner,identifier,path",
+    [("plan", "standard", "/plans/standard"), ("contract", "contract-1", "/contracts/contract-1")],
+)
+def test_deprecated_destroy_privilege_calls_the_values_route(owner, identifier, path, httpx_mock):
+    key = owner + "_entitlement"
+    httpx_mock.add_response(method="DELETE", json={key: deepcopy(SAMPLES[key.title().replace("_", "")][key])})
+    resource = getattr(Client(), owner + "_entitlements")(identifier)
+    with pytest.warns(DeprecationWarning):
+        result = resource.destroy_privilege("analytics", "seats")
+    assert httpx_mock.get_request().url.path.endswith(path + "/entitlements/analytics/values/seats")
+    assert result.feature_code == "analytics"
+
+
+def test_contract_entitlement_value_accepts_null(httpx_mock):
+    sample = deepcopy(SAMPLES["ContractEntitlement"])
+    httpx_mock.add_response(method="PATCH", json=sample)
+    result = Client().contract_entitlements("contract-1").patch_value({"value": None}, "analytics", "seats")
+    assert json.loads(httpx_mock.get_request().content) == {"value": None}
+    assert serialize(result) == sample["contract_entitlement"]
 
 
 def test_contract_responses_do_not_require_removed_billing_time():

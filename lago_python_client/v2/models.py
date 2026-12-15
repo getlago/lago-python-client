@@ -2820,19 +2820,35 @@ class PlanEntitlementObject(V2ResponseModel):
 
 class PlanEntitlementsCollection(V2ResponseModel):
     plan_entitlements: List["PlanEntitlementObject"] = Field(...)
-
-
-class PlanEntitlementsPaginated(V2ResponseModel):
-    plan_entitlements: List["PlanEntitlementObject"] = Field(...)
     meta: "CursorPaginationMeta" = Field(...)
 
 
+class EntitlementValueCreate(V2Model):
+    privilege_code: StrictStr = Field(...)
+    value: Union[StrictStr, StrictInt, StrictBool] = Field(...)
+
+
+class EntitlementCreate(V2Model):
+    feature_code: StrictStr = Field(...)
+    values: Optional[List["EntitlementValueCreate"]] = None
+
+
+class EntitlementCreateInput(V2Model):
+    entitlement: "EntitlementCreate" = Field(...)
+
+
 class EntitlementsUpdateInput(V2Model):
+    """Deprecated: body of the removed bulk entitlement routes."""
+
     entitlements: Dict[str, Dict[str, Union[StrictStr, StrictInt, StrictBool]]] = Field(...)
 
 
 class PlanEntitlement(V2ResponseModel):
     plan_entitlement: "PlanEntitlementObject" = Field(...)
+
+
+class PlanEntitlementValueInput(V2Model):
+    value: Union[StrictStr, StrictInt, StrictBool] = Field(...)
 
 
 class ContractEntitlementValueObject(V2ResponseModel):
@@ -2850,16 +2866,16 @@ class ContractEntitlementObject(V2ResponseModel):
 
 
 class ContractEntitlementsCollection(V2ResponseModel):
-    entitlements: List["ContractEntitlementObject"] = Field(...)
-
-
-class ContractEntitlementsPaginated(V2ResponseModel):
     contract_entitlements: List["ContractEntitlementObject"] = Field(...)
     meta: "CursorPaginationMeta" = Field(...)
 
 
 class ContractEntitlement(V2ResponseModel):
-    entitlement: "ContractEntitlementObject" = Field(...)
+    contract_entitlement: "ContractEntitlementObject" = Field(...)
+
+
+class ContractEntitlementValueInput(V2Model):
+    value: Optional[Union[StrictStr, StrictInt, StrictBool]] = Field(...)
 
 
 for _model in (
@@ -3171,15 +3187,18 @@ for _model in (
     ContractAlertUpdateInput,
     PlanEntitlementValueObject,
     PlanEntitlementObject,
-    PlanEntitlementsPaginated,
     PlanEntitlementsCollection,
+    EntitlementValueCreate,
+    EntitlementCreate,
+    EntitlementCreateInput,
     EntitlementsUpdateInput,
     PlanEntitlement,
+    PlanEntitlementValueInput,
     ContractEntitlementValueObject,
     ContractEntitlementObject,
     ContractEntitlementsCollection,
-    ContractEntitlementsPaginated,
     ContractEntitlement,
+    ContractEntitlementValueInput,
 ):
     _model.update_forward_refs()
 del _model
