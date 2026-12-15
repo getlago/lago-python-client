@@ -105,3 +105,25 @@ def test_response_types_accept_catalog_values(name, field, value):
     sample = deepcopy(SAMPLES[name])
     sample[field] = value
     assert getattr(getattr(models, name).parse_obj(sample), field) == value
+
+
+@pytest.mark.parametrize(
+    "owner,identifier,key,path",
+    [
+        ("plan", "standard", "plan_entitlements", "/plans/standard/entitlements"),
+        ("contract", "contract-1", "contract_entitlements", "/contracts/contract-1/entitlements"),
+    ],
+)
+def test_entitlement_lists_are_cursor_paginated(owner, identifier, key, path, httpx_mock):
+    meta = {"next_cursor": "next", "prev_cursor": None, "total_count": 30}
+    httpx_mock.add_response(method="GET", json={key: [], "meta": meta})
+
+    result = getattr(Client(), owner + "_entitlements")(identifier).find_all(
+        {"limit": 10, "after": "cursor", "include_total_count": True}
+    )
+
+    request = httpx_mock.get_request()
+    assert request.url.path.endswith(path)
+    assert dict(request.url.params) == {"limit": "10", "after": "cursor", "include_total_count": "true"}
+    assert result[key] == []
+    assert result["meta"] == meta

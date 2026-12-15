@@ -14,7 +14,7 @@ class ContractEntitlementClient(BaseClient):
         return self._request(
             "GET",
             "/contracts/{contract_external_id}/entitlements",
-            models.ContractEntitlementsCollection,
+            models.ContractEntitlementsPaginated,
             options=options,
             timeout=timeout,
         )

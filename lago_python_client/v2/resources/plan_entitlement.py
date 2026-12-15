@@ -14,7 +14,7 @@ class PlanEntitlementClient(BaseClient):
         return self._request(
             "GET",
             "/plans/{plan_code}/entitlements",
-            models.PlanEntitlementsCollection,
+            models.PlanEntitlementsPaginated,
             options=options,
             timeout=timeout,
         )

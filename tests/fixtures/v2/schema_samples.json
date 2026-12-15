@@ -2343,5 +2343,19 @@
       "source": "plan",
       "values": []
     }
+  },
+  "PlanEntitlementsPaginated": {
+    "plan_entitlements": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
+  },
+  "ContractEntitlementsPaginated": {
+    "contract_entitlements": [],
+    "meta": {
+      "next_cursor": null,
+      "prev_cursor": null
+    }
   }
 }

@@ -3542,7 +3542,7 @@
       "path": "/plans/{plan_code}/entitlements",
       "request_schema": null,
       "request_root": null,
-      "response_schema": "PlanEntitlementsCollection",
+      "response_schema": "PlanEntitlementsPaginated",
       "response_root": null,
       "query": {}
     },
@@ -3651,7 +3651,7 @@
       "path": "/contracts/{contract_external_id}/entitlements",
       "request_schema": null,
       "request_root": null,
-      "response_schema": "ContractEntitlementsCollection",
+      "response_schema": "ContractEntitlementsPaginated",
       "response_root": null,
       "query": {
         "contract_code": "annual + default"

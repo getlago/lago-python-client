@@ -2822,6 +2822,11 @@ class PlanEntitlementsCollection(V2ResponseModel):
     plan_entitlements: List["PlanEntitlementObject"] = Field(...)
 
 
+class PlanEntitlementsPaginated(V2ResponseModel):
+    plan_entitlements: List["PlanEntitlementObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
+
+
 class EntitlementsUpdateInput(V2Model):
     entitlements: Dict[str, Dict[str, Union[StrictStr, StrictInt, StrictBool]]] = Field(...)
 
@@ -2846,6 +2851,11 @@ class ContractEntitlementObject(V2ResponseModel):
 
 class ContractEntitlementsCollection(V2ResponseModel):
     entitlements: List["ContractEntitlementObject"] = Field(...)
+
+
+class ContractEntitlementsPaginated(V2ResponseModel):
+    contract_entitlements: List["ContractEntitlementObject"] = Field(...)
+    meta: "CursorPaginationMeta" = Field(...)
 
 
 class ContractEntitlement(V2ResponseModel):
@@ -3161,12 +3171,14 @@ for _model in (
     ContractAlertUpdateInput,
     PlanEntitlementValueObject,
     PlanEntitlementObject,
+    PlanEntitlementsPaginated,
     PlanEntitlementsCollection,
     EntitlementsUpdateInput,
     PlanEntitlement,
     ContractEntitlementValueObject,
     ContractEntitlementObject,
     ContractEntitlementsCollection,
+    ContractEntitlementsPaginated,
     ContractEntitlement,
 ):
     _model.update_forward_refs()
