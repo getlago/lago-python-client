@@ -236,9 +236,13 @@ python -m pytest tests/v2
 ```python
 client.features.find("analytics", {"expands": ["privileges"]})
 client.feature_privileges("analytics").find_all()
-client.plan_entitlements("standard").create({"feature_code": "analytics", "values": [{"privilege_code": "seats", "value": 10}]})
+client.plan_entitlements("standard").create(
+    {"feature_code": "analytics", "values": [{"privilege_code": "seats", "value": 10}]}
+)
 client.plan_entitlements("standard").find_all({"limit": 20})
-client.contract_entitlements("contract-123").patch_value({"value": 20}, "analytics", "seats", options={"contract_code": "annual"})
+client.contract_entitlements("contract-123").patch_value(
+    {"value": 20}, "analytics", "seats", options={"contract_code": "annual"}
+)
 wallet = client.contract_wallets("contract-123").create(
     models.ContractWalletCreate(code="prepaid", currency="USD"),
     options={"contract_code": "annual"},
