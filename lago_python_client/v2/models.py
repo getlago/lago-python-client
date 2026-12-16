@@ -475,7 +475,9 @@ class CustomerCreateIntegrationCustomersItem(V2Model):
     id: Optional[StrictStr] = None
     code: Optional[StrictStr] = None
     external_customer_id: Optional[StrictStr] = None
-    integration_type: Literal["netsuite", "okta", "anrok", "avalara", "xero", "hubspot", "salesforce"] = Field(...)
+    integration_type: Literal["netsuite", "okta", "anrok", "avalara", "xero", "quickbooks", "hubspot", "salesforce"] = (
+        Field(...)
+    )
     integration_code: Optional[StrictStr] = None
     subsidiary_id: Optional[StrictStr] = None
     sync_with_provider: Optional[StrictBool] = None
@@ -533,7 +535,9 @@ class CustomerUpdateIntegrationCustomersItem(V2Model):
     id: Optional[StrictStr] = None
     code: Optional[StrictStr] = None
     external_customer_id: Optional[StrictStr] = None
-    integration_type: Literal["netsuite", "okta", "anrok", "avalara", "xero", "hubspot", "salesforce"] = Field(...)
+    integration_type: Literal["netsuite", "okta", "anrok", "avalara", "xero", "quickbooks", "hubspot", "salesforce"] = (
+        Field(...)
+    )
     integration_code: Optional[StrictStr] = None
     subsidiary_id: Optional[StrictStr] = None
     sync_with_provider: Optional[StrictBool] = None
@@ -2112,7 +2116,9 @@ class CustomerBaseInputIntegrationCustomersItem(V2Model):
     id: Optional[StrictStr] = None
     code: Optional[StrictStr] = None
     external_customer_id: Optional[StrictStr] = None
-    integration_type: Literal["netsuite", "okta", "anrok", "avalara", "xero", "hubspot", "salesforce"] = Field(...)
+    integration_type: Literal["netsuite", "okta", "anrok", "avalara", "xero", "quickbooks", "hubspot", "salesforce"] = (
+        Field(...)
+    )
     integration_code: Optional[StrictStr] = None
     subsidiary_id: Optional[StrictStr] = None
     sync_with_provider: Optional[StrictBool] = None
