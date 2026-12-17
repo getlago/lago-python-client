@@ -151,6 +151,12 @@ from .customer_usage import (
     PresentationBreakdowns as PresentationBreakdowns,
 )
 from .entitlement import (
+    Entitlement as Entitlement,
+)
+from .entitlement import (
+    Entitlements as Entitlements,
+)
+from .entitlement import (
     PlanEntitlementPrivilegeResponse as PlanEntitlementPrivilegeResponse,
 )
 from .entitlement import (
@@ -176,6 +182,11 @@ from .entitlement import (
 )
 from .event import BatchEvent as BatchEvent
 from .event import Event as Event
+from .feature import Feature as Feature
+from .feature import FeaturePrivilege as FeaturePrivilege
+from .feature import FeaturePrivileges as FeaturePrivileges
+from .feature import FeatureResponse as FeatureResponse
+from .feature import Features as Features
 from .fee import Fee as Fee
 from .fixed_charge import (
     FixedCharge as FixedCharge,

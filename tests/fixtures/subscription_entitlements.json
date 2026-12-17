@@ -1,0 +1,40 @@
+{
+  "entitlements": [
+    {
+      "code": "seats",
+      "name": "Number of seats",
+      "description": "Number of users of the account",
+      "privileges": [
+        {
+          "code": "max",
+          "name": "Maximum",
+          "value_type": "integer",
+          "config": {},
+          "value": 15,
+          "plan_value": 10,
+          "override_value": 15
+        }
+      ],
+      "overrides": {
+        "max": 15
+      }
+    },
+    {
+      "code": "root",
+      "name": "Allow root user",
+      "description": null,
+      "privileges": [
+        {
+          "code": "root",
+          "name": "Allow root user",
+          "value_type": "boolean",
+          "config": {},
+          "value": true,
+          "plan_value": true,
+          "override_value": null
+        }
+      ],
+      "overrides": {}
+    }
+  ]
+}

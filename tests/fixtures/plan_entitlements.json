@@ -1,0 +1,32 @@
+{
+  "entitlements": [
+    {
+      "code": "seats",
+      "name": "Number of seats",
+      "description": "Number of users of the account",
+      "privileges": [
+        {
+          "code": "max",
+          "name": "Maximum",
+          "value_type": "integer",
+          "config": {},
+          "value": 10
+        }
+      ]
+    },
+    {
+      "code": "root",
+      "name": "Allow root user",
+      "description": null,
+      "privileges": [
+        {
+          "code": "root",
+          "name": "Allow root user",
+          "value_type": "boolean",
+          "config": {},
+          "value": true
+        }
+      ]
+    }
+  ]
+}

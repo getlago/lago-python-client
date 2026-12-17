@@ -1,0 +1,25 @@
+{
+  "entitlement": {
+    "code": "seats",
+    "name": "Number of seats",
+    "description": "Number of users of the account",
+    "privileges": [
+      {
+        "code": "max",
+        "name": "Maximum",
+        "value_type": "integer",
+        "config": {},
+        "value": 10
+      },
+      {
+        "code": "provider",
+        "name": "SSO Provider",
+        "value_type": "select",
+        "config": {
+          "select_options": ["google", "okta"]
+        },
+        "value": "google"
+      }
+    ]
+  }
+}
