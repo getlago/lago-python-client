@@ -3,6 +3,7 @@ from copy import deepcopy
 
 import pytest
 
+from lago_python_client.exceptions import LagoApiError
 from lago_python_client.v2 import Client, models
 from lago_python_client.v2.base_client import serialize
 
@@ -150,3 +151,37 @@ def test_entitlement_lists_are_cursor_paginated(owner, identifier, key, path, ht
     assert dict(request.url.params) == {"limit": "10", "after": "cursor", "include_total_count": "true"}
     assert result[key] == []
     assert result["meta"] == meta
+
+
+@pytest.mark.parametrize(
+    "owner,identifier,status,body",
+    [
+        (
+            "plan",
+            "standard",
+            400,
+            {
+                "code": "invalid_pagination_parameter",
+                "details": [{"code": "invalid_cursor", "field": "after", "meta": {}}],
+            },
+        ),
+        (
+            "contract",
+            "contract-1",
+            404,
+            {
+                "code": "resource_not_found",
+                "details": [{"code": "not_found", "field": "base", "meta": {"resource": "contract"}}],
+            },
+        ),
+    ],
+)
+def test_entitlement_list_errors_raise(owner, identifier, status, body, httpx_mock):
+    httpx_mock.add_response(method="GET", status_code=status, json=body)
+
+    with pytest.raises(LagoApiError) as caught:
+        getattr(Client(), owner + "_entitlements")(identifier).find_all({"after": "bad"})
+
+    assert caught.value.status_code == status
+    assert caught.value.code == body["code"]
+    assert caught.value.details == body["details"]
