@@ -2307,13 +2307,6 @@
       "prev_cursor": null
     }
   },
-  "EntitlementsUpdateInput": {
-    "entitlements": {
-      "analytics": {
-        "seats": 10
-      }
-    }
-  },
   "PlanEntitlement": {
     "plan_entitlement": {
       "lago_id": "1a901a90-1a90-1a90-1a90-1a901a901a90",

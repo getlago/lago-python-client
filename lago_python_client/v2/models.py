@@ -2843,12 +2843,6 @@ class EntitlementCreateInput(V2Model):
     entitlement: "EntitlementCreate" = Field(...)
 
 
-class EntitlementsUpdateInput(V2Model):
-    """Deprecated: body of the removed bulk entitlement routes."""
-
-    entitlements: Dict[str, Dict[str, Union[StrictStr, StrictInt, StrictBool]]] = Field(...)
-
-
 class PlanEntitlement(V2ResponseModel):
     plan_entitlement: "PlanEntitlementObject" = Field(...)
 
@@ -3197,7 +3191,6 @@ for _model in (
     EntitlementValueCreate,
     EntitlementCreate,
     EntitlementCreateInput,
-    EntitlementsUpdateInput,
     PlanEntitlement,
     PlanEntitlementValueInput,
     ContractEntitlementValueObject,

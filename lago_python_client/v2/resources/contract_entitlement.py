@@ -1,7 +1,6 @@
 """ContractEntitlement operations from the pinned OpenAPI v2 specification."""
 
-import warnings
-from typing import Any, List, Mapping, Optional, Union
+from typing import Any, Mapping, Optional, Union
 
 import httpx
 
@@ -101,43 +100,6 @@ class ContractEntitlementClient(BaseClient):
     ) -> models.ContractEntitlementObject:
         """DELETE /contracts/{contract_external_id}/entitlements/{feature_code}/values/{privilege_code}."""
         return self._value_request("DELETE", None, code, privilege_code, timeout, options)
-
-    def destroy_privilege(
-        self,
-        code: str,
-        privilege_code: str,
-        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
-        *,
-        options: Query = None,
-    ) -> models.ContractEntitlementObject:
-        """Deprecated: use `destroy_value`."""
-        warnings.warn("destroy_privilege is deprecated, use destroy_value instead", DeprecationWarning, stacklevel=2)
-        return self.destroy_value(code, privilege_code, timeout, options=options)
-
-    def update(
-        self,
-        input_object: Mapping[str, Mapping[str, Any]],
-        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
-        *,
-        options: Query = None,
-    ) -> List[models.ContractEntitlementObject]:
-        """Deprecated: the API no longer updates several entitlements at once. Use `create` and `patch_value`."""
-        warnings.warn(
-            "update is deprecated and its route was removed from the API, use create and patch_value instead",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        data = self._request(
-            "PATCH",
-            "/contracts/{contract_external_id}/entitlements",
-            None,
-            input_object=input_object,
-            body_root="entitlements",
-            options=options,
-            timeout=timeout,
-        )
-        items = (data or {}).get("contract_entitlements", (data or {}).get("entitlements", []))
-        return [models.ContractEntitlementObject.parse_obj(item) for item in items]
 
     def _value_request(
         self,
