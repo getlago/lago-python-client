@@ -236,8 +236,13 @@ python -m pytest tests/v2
 ```python
 client.features.find("analytics", {"expands": ["privileges"]})
 client.feature_privileges("analytics").find_all()
-client.plan_entitlements("standard").replace({"analytics": {"seats": 10}})
-client.contract_entitlements("contract-123").update({"analytics": {"seats": 20}}, options={"contract_code": "annual"})
+client.plan_entitlements("standard").create(
+    {"feature_code": "analytics", "values": [{"privilege_code": "seats", "value": 10}]}
+)
+client.plan_entitlements("standard").find_all({"limit": 20})
+client.contract_entitlements("contract-123").patch_value(
+    {"value": 20}, "analytics", "seats", options={"contract_code": "annual"}
+)
 wallet = client.contract_wallets("contract-123").create(
     models.ContractWalletCreate(code="prepaid", currency="USD"),
     options={"contract_code": "annual"},
@@ -245,12 +250,12 @@ wallet = client.contract_wallets("contract-123").create(
 client.contract_wallet_transactions("contract-123", "prepaid").find_all({"contract_code": "annual"})
 ```
 
-Entitlement `replace` and `update` accept a dictionary of feature codes to privilege values and return a list of entitlements.
+Entitlement `create` grants one feature with its privilege values. `update_value`, `patch_value` and `destroy_value` change the value of one privilege. A contract value of `None` removes the plan value for that contract. `replace`, `update` and `destroy_privilege` are deprecated: the API no longer serves the first two, and `destroy_privilege` calls `destroy_value`.
 
 Plan and contract wallets support create, retrieve, update, and delete operations. Wallet transactions are read-only.
 Wallet operations require catalog wallets to be enabled for the organization.
 Contract alerts and plan/contract wallet alerts have separate resource accessors. Contract usage alerts monitor all contract versions sharing an external identifier; they do not accept `contract_code`.
-Privilege, entitlement, and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, and contract-alert lists use cursor pagination.
+Privilege and wallet-alert lists return the complete collection without cursor metadata. Wallet, transaction, feature, contract-alert, plan entitlement and contract entitlement lists use cursor pagination.
 
 Current usage contains totals for each rate card and a `segments` array with each segment's pricing, units, amount, and timestamps.
 Applied contract rate cards accept `billing_scope` (`cycle` or `segment`).
