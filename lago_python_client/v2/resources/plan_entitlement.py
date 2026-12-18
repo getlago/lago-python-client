@@ -1,7 +1,6 @@
 """PlanEntitlement operations from the pinned OpenAPI v2 specification."""
 
-import warnings
-from typing import Any, List, Mapping, Optional, Union
+from typing import Any, Mapping, Optional, Union
 
 import httpx
 
@@ -87,35 +86,6 @@ class PlanEntitlementClient(BaseClient):
         """DELETE /plans/{plan_code}/entitlements/{feature_code}/values/{privilege_code}."""
         return self._value_request("DELETE", None, code, privilege_code, timeout)
 
-    def destroy_privilege(
-        self, code: str, privilege_code: str, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
-    ) -> models.PlanEntitlementObject:
-        """Deprecated: use `destroy_value`."""
-        warnings.warn("destroy_privilege is deprecated, use destroy_value instead", DeprecationWarning, stacklevel=2)
-        return self.destroy_value(code, privilege_code, timeout)
-
-    def replace(
-        self, input_object: Mapping[str, Mapping[str, Any]], timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
-    ) -> List[models.PlanEntitlementObject]:
-        """Deprecated: the API no longer replaces all entitlements at once. Use `create`, `update_value` and `destroy`."""
-        warnings.warn(
-            "replace is deprecated and its route was removed from the API, use create, update_value and destroy instead",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self._legacy_bulk_request("POST", input_object, timeout)
-
-    def update(
-        self, input_object: Mapping[str, Mapping[str, Any]], timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
-    ) -> List[models.PlanEntitlementObject]:
-        """Deprecated: the API no longer updates several entitlements at once. Use `create` and `patch_value`."""
-        warnings.warn(
-            "update is deprecated and its route was removed from the API, use create and patch_value instead",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self._legacy_bulk_request("PATCH", input_object, timeout)
-
     def _value_request(
         self,
         method: str,
@@ -134,17 +104,3 @@ class PlanEntitlementClient(BaseClient):
             code=code,
             privilege_code=privilege_code,
         )
-
-    def _legacy_bulk_request(
-        self, method: str, input_object: Mapping[str, Mapping[str, Any]], timeout: Optional[httpx.Timeout]
-    ) -> List[Any]:
-        data = self._request(
-            method,
-            "/plans/{plan_code}/entitlements",
-            None,
-            input_object=input_object,
-            body_root="entitlements",
-            timeout=timeout,
-        )
-        items = (data or {}).get("plan_entitlements", [])
-        return [models.PlanEntitlementObject.parse_obj(item) for item in items]
