@@ -5,7 +5,7 @@ try:
 except ImportError:  # Python 3.7
     from typing_extensions import Final  # type: ignore
 from collections.abc import Mapping, Sequence
-from urllib.parse import quote, urlencode, urljoin
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 
 import httpx
 
@@ -22,6 +22,13 @@ URI_TEMPLATE: Final[str] = "{uri_path}{uri_query}"
 QUERY_TEMPLATE: Final[str] = "?{query}"
 
 QueryPairs = Union[Mapping[str, Union[int, str, list[str]]], Sequence[tuple[str, Union[int, str]]]]
+
+
+def make_api_base_url(origin: str, api_path: str) -> str:
+    """Join an API path under the server's optional mount prefix."""
+    url = urlsplit(origin)
+    base = url._replace(path=url.path.rstrip("/") + "/").geturl()
+    return urljoin(base, api_path)
 
 
 def _quote_path_part(part: str) -> str:

@@ -1,9 +1,9 @@
 """Client for the native API v2 endpoints."""
 
 from typing import Optional
-from urllib.parse import urljoin
 
 from lago_python_client.services.rate_limit import RateLimitCallback, RateLimitRetryConfig
+from lago_python_client.services.request import make_api_base_url
 
 from .resources.activity_log import ActivityLogClient
 from .resources.api_log import ApiLogClient
@@ -66,7 +66,7 @@ class Client:
 
     @property
     def base_api_url(self) -> str:
-        return urljoin(self.api_url or self.BASE_URL, self.API_PATH)
+        return make_api_base_url(self.api_url or self.BASE_URL, self.API_PATH)
 
     @property
     def taxes(self) -> TaxClient:
