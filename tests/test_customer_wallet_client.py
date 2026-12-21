@@ -2,7 +2,7 @@ import pytest
 from pytest_httpx import HTTPXMock
 
 from lago_python_client.client import Client
-from lago_python_client.exceptions import LagoApiError
+from lago_python_client.exceptions import LagoApiError, LagoRateLimitError
 from lago_python_client.models import (
     AppliesTo,
     InvoiceCustomSectionInput,
@@ -389,3 +389,34 @@ def test_valid_update_wallet_with_grants_target_top_up_on_recurring_transaction_
 
     assert response.lago_id == "b7ab2926-1de8-4428-9bcd-779314ac129b"
     assert response.recurring_transaction_rules.__root__[0].grants_target_top_up is True
+
+
+def test_customer_wallet_clients_use_client_rate_limit_config():
+    client = Client(api_key="886fe239-927d-4072-ab72-6dd345e8dd0d", max_retries=0)
+    wallets = client.customers.wallets
+
+    assert wallets.rate_limit_retry_config is client.rate_limit_retry_config
+    assert wallets.metadata.rate_limit_retry_config is client.rate_limit_retry_config
+    assert wallets.alerts.rate_limit_retry_config is client.rate_limit_retry_config
+
+
+@pytest.mark.parametrize(
+    ("find_all", "path"),
+    [
+        (lambda client: client.customers.wallets.find_all("customer_id"), "wallets"),
+        (lambda client: client.customers.wallets.alerts.find_all("customer_id", "code"), "wallets/code/alerts"),
+    ],
+)
+def test_customer_wallet_requests_are_not_retried_when_retries_are_off(httpx_mock: HTTPXMock, find_all, path):
+    client = Client(api_key="886fe239-927d-4072-ab72-6dd345e8dd0d", retry_on_rate_limit=False)
+    httpx_mock.add_response(
+        method="GET",
+        url=f"https://api.getlago.com/api/v1/customers/customer_id/{path}",
+        status_code=429,
+        headers={"x-ratelimit-reset": "0"},
+    )
+
+    with pytest.raises(LagoRateLimitError):
+        find_all(client)
+
+    assert len(httpx_mock.get_requests()) == 1
