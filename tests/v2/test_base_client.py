@@ -38,6 +38,16 @@ def test_configuration_preserves_the_v1_endpoint():
     assert Client(api_url="http://localhost:3000/lago/").base_api_url == "http://localhost:3000/lago/api/v2/"
 
 
+@pytest.mark.parametrize("suffix", ["", "/"])
+def test_customer_listing_preserves_configured_base_path(suffix, httpx_mock):
+    client = Client(api_url=f"http://localhost:3000/billing{suffix}")
+    httpx_mock.add_response(
+        url="http://localhost:3000/billing/api/v2/customers?limit=20",
+        json={"customers": [], "meta": {"next_cursor": None, "prev_cursor": None}},
+    )
+    assert client.customers.find_all({"limit": 20})["customers"] == []
+
+
 def test_input_serialization_preserves_explicit_values_without_mutating_the_input():
     item = ItemInput(name="Example", description=None, enabled=False, extra={"values": []})
     expected = {"name": "Example", "description": None, "enabled": False, "extra": {"values": []}}

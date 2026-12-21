@@ -1,5 +1,4 @@
 from typing import Optional
-from urllib.parse import urljoin
 
 from .activity_logs.clients import ActivityLogClient
 from .add_ons.clients import AddOnClient
@@ -38,6 +37,7 @@ from .plans.fixed_charges_client import PlanFixedChargesClient
 from .quote_versions.clients import QuoteVersionClient
 from .quotes.clients import QuoteClient
 from .services.rate_limit import RateLimitCallback, RateLimitRetryConfig
+from .services.request import make_api_base_url
 from .subscriptions.charges_client import SubscriptionChargesClient
 from .subscriptions.clients import SubscriptionClient
 from .subscriptions.fixed_charges_client import SubscriptionFixedChargesClient
@@ -80,7 +80,7 @@ class Client:
 
     @property
     def base_api_url(self) -> str:
-        return urljoin(self.api_url or Client.BASE_URL, Client.API_PATH)
+        return make_api_base_url(self.api_url or Client.BASE_URL, Client.API_PATH)
 
     @property
     def base_ingest_api_url(self) -> str:
@@ -92,7 +92,7 @@ class Client:
         else:
             ingest_url = self.ingest_api_url
 
-        return urljoin(ingest_url, Client.API_PATH)
+        return make_api_base_url(ingest_url, Client.API_PATH)
 
     def _create_client(self, client_class, base_url, api_key, base_ingest_url=""):
         """Create a client instance with rate limit config."""
