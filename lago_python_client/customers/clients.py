@@ -37,7 +37,7 @@ class CustomerClient(
 
     @callable_cached_property
     def wallets(self) -> CustomerWalletClient:
-        return CustomerWalletClient(self.base_url, self.api_key)
+        return CustomerWalletClient(self.base_url, self.api_key, rate_limit_retry_config=self.rate_limit_retry_config)
 
     def current_usage(
         self,

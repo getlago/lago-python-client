@@ -35,8 +35,12 @@ class CustomerWalletClient(
 
     @callable_cached_property
     def metadata(self) -> CustomerWalletMetadataClient:
-        return CustomerWalletMetadataClient(self.base_url, self.api_key)
+        return CustomerWalletMetadataClient(
+            self.base_url, self.api_key, rate_limit_retry_config=self.rate_limit_retry_config
+        )
 
     @callable_cached_property
     def alerts(self) -> CustomerWalletAlertClient:
-        return CustomerWalletAlertClient(self.base_url, self.api_key)
+        return CustomerWalletAlertClient(
+            self.base_url, self.api_key, rate_limit_retry_config=self.rate_limit_retry_config
+        )
