@@ -396,7 +396,7 @@ class NestedCreateCommandMixin(Generic[_M]):
         self: _ClientMixin[_M],
         *args: Union[str, BaseModel],
         options: QueryPairs = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> Optional[_M]:
         """Execute `create` command."""
         *parent_ids, input_object = args
@@ -432,7 +432,7 @@ class NestedUpdateCommandMixin(Generic[_M]):
         self: _ClientMixin[_M],
         *args: Union[str, BaseModel],
         options: QueryPairs = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> _M:
         """Execute `update` command."""
         *parent_ids, resource_id, input_object = args
@@ -468,7 +468,7 @@ class NestedDestroyCommandMixin(Generic[_M]):
         self: _ClientMixin[_M],
         *args: str,
         options: QueryPairs = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> BaseModel:
         """Execute `destroy` command."""
         *parent_ids, resource_id = args
@@ -499,7 +499,7 @@ class NestedFindCommandMixin(Generic[_M]):
         self: _ClientMixin[_M],
         *args: str,
         options: QueryPairs = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> _M:
         """Execute `find` command."""
         *parent_ids, resource_id = args
@@ -530,7 +530,7 @@ class NestedFindAllCommandMixin(Generic[_M]):
         self: _ClientMixin[_M],
         *parent_ids: str,
         options: QueryPairs = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> Mapping[str, Any]:
         """Execute `find all` command."""
         # Send request and save response

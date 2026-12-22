@@ -4,6 +4,7 @@ import httpx
 
 from ..base_client import BaseClient
 from ..mixins import (
+    DEFAULT_TIMEOUT,
     NestedCreateCommandMixin,
     NestedDestroyCommandMixin,
     NestedFindAllCommandMixin,
@@ -35,7 +36,7 @@ class SubscriptionAlertClient(
         subscription_id: str,
         input_object: Alert,
         subscription_status: Optional[str] = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> Optional[AlertResponse]:
         return super().create(
             subscription_id, input_object, options=_status_query(subscription_status), timeout=timeout
@@ -47,7 +48,7 @@ class SubscriptionAlertClient(
         code: str,
         input_object: Alert,
         subscription_status: Optional[str] = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> AlertResponse:
         return super().update(
             subscription_id, code, input_object, options=_status_query(subscription_status), timeout=timeout
@@ -58,7 +59,7 @@ class SubscriptionAlertClient(
         subscription_id: str,
         code: str,
         subscription_status: Optional[str] = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> AlertResponse:
         return super().destroy(subscription_id, code, options=_status_query(subscription_status), timeout=timeout)
 
@@ -67,7 +68,7 @@ class SubscriptionAlertClient(
         subscription_id: str,
         code: str,
         subscription_status: Optional[str] = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> AlertResponse:
         return super().find(subscription_id, code, options=_status_query(subscription_status), timeout=timeout)
 
@@ -76,7 +77,7 @@ class SubscriptionAlertClient(
         subscription_id: str,
         options: QueryPairs = None,
         subscription_status: Optional[str] = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> Mapping[str, Any]:
         query = {**dict(options or {}), **_status_query(subscription_status)}
         return super().find_all(subscription_id, options=query, timeout=timeout)

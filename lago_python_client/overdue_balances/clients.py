@@ -4,7 +4,7 @@ from typing import Any, ClassVar, Optional, Type
 import httpx
 
 from ..base_client import BaseClient
-from ..mixins import FindAllCommandMixin
+from ..mixins import DEFAULT_TIMEOUT, FindAllCommandMixin
 from ..models.overdue_balance import OverdueBalanceResponse
 from ..services.request import QueryPairs, make_headers, make_url, send_get_request
 from ..services.response import Response, get_response_data, prepare_index_response
@@ -21,7 +21,7 @@ class OverdueBalanceClient(
     def find_all(
         self,
         options: QueryPairs = None,
-        timeout: Optional[httpx.Timeout] = None,
+        timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT,
     ) -> Mapping[str, Any]:
         if options is None:
             options = {}
@@ -32,6 +32,7 @@ class OverdueBalanceClient(
                 query_pairs=options,
             ),
             headers=make_headers(api_key=self.api_key),
+            timeout=timeout,
         )
 
         # Process response data
