@@ -7,7 +7,7 @@ from lago_python_client.base_model import BaseModel
 
 from ..base_client import BaseClient
 from ..fees.clients import FeeClient
-from ..mixins import FindCommandMixin
+from ..mixins import DEFAULT_TIMEOUT, FindCommandMixin
 from ..models.event import EventResponse
 from ..models.fee import FeeResponse
 from ..services.json import to_json
@@ -26,7 +26,9 @@ class EventClient(FindCommandMixin[EventResponse], BaseClient):
     RESPONSE_MODEL: ClassVar[Type[EventResponse]] = EventResponse
     ROOT_NAME: ClassVar[str] = "event"
 
-    def create(self, input_object: BaseModel, timeout: Optional[httpx.Timeout] = None) -> Optional[EventResponse]:
+    def create(
+        self, input_object: BaseModel, timeout: Optional[httpx.Timeout] = DEFAULT_TIMEOUT
+    ) -> Optional[EventResponse]:
         api_response: Response = send_post_request(
             url=make_url(
                 origin=self.base_ingest_url,
