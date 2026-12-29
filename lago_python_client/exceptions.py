@@ -1,5 +1,5 @@
 from collections.abc import MutableMapping
-from http import HTTPStatus
+from http.client import responses
 from typing import Any, Optional
 
 
@@ -13,7 +13,7 @@ class LagoApiError(Exception):
         headers: Optional[MutableMapping[str, str]] = None,
     ) -> None:
         if detail is None:
-            detail = HTTPStatus(status_code).phrase
+            detail = responses.get(status_code, "Unknown Error")
         self.status_code = status_code
         self.url = url
         self.response = response
