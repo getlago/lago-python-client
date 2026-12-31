@@ -91,6 +91,35 @@ def test_contract_responses_do_not_require_removed_billing_time():
     assert serialize(models.ContractObject.parse_obj(sample)) == sample
 
 
+def test_contract_alert_create_sends_the_lifetime_window(httpx_mock):
+    httpx_mock.add_response(method="POST", json=SAMPLES["ContractAlert"])
+    body = {
+        "code": "usage_warning",
+        "alert_type": "usage_amount",
+        "scope": [],
+        "window": {"type": "lifetime"},
+        "thresholds": [{"value": "100.0"}],
+    }
+    alert = Client().contract_alerts("contract-1").create(models.ContractAlertCreate(**body))
+    assert json.loads(httpx_mock.get_request().content) == {"alert": body}
+    assert alert.window.type == "lifetime"
+
+
+def test_contract_alert_create_does_not_send_an_omitted_window(httpx_mock):
+    httpx_mock.add_response(method="POST", json=SAMPLES["ContractAlert"])
+    body = {"code": "usage_warning", "alert_type": "usage_amount", "scope": [], "thresholds": [{"value": "100.0"}]}
+    Client().contract_alerts("contract-1").create(models.ContractAlertCreate(**body))
+    assert json.loads(httpx_mock.get_request().content) == {"alert": body}
+
+
+def test_contract_alert_responses_do_not_require_window():
+    sample = deepcopy(SAMPLES["ContractAlertObject"])
+    del sample["window"]
+    alert = models.ContractAlertObject.parse_obj(sample)
+    assert alert.window is None
+    assert serialize(alert) == sample
+
+
 @pytest.mark.parametrize(
     "name,field,value",
     [
