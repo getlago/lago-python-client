@@ -775,6 +775,7 @@ class ContractAlertCreate(V2Model):
     name: Optional[StrictStr] = None
     alert_type: Literal["usage_amount", "usage_units"] = Field(...)
     scope: List["ContractAlertScopeInput"] = Field(...)
+    window: Optional["ContractAlertWindowInput"] = None
     thresholds: List["AlertThresholdInput"] = Field(...)
 
 
@@ -2762,6 +2763,10 @@ class ContractAlertScopeObjectVariant2(V2ResponseModel):
     with_product_filters: StrictBool = Field(...)
 
 
+class ContractAlertWindowObject(V2ResponseModel):
+    type: StrictStr = Field(...)
+
+
 class ContractAlertObject(V2ResponseModel):
     lago_id: StrictStr = Field(...)
     external_contract_id: StrictStr = Field(...)
@@ -2769,6 +2774,7 @@ class ContractAlertObject(V2ResponseModel):
     name: Optional[StrictStr] = Field(...)
     alert_type: StrictStr = Field(...)
     scope: List["ContractAlertScopeObject"] = Field(...)
+    window: Optional["ContractAlertWindowObject"] = None
     direction: StrictStr = Field(...)
     thresholds: List["AlertThresholdObject"] = Field(...)
     previous_value: StrictStr = Field(...)
@@ -2788,6 +2794,10 @@ class ContractAlertScopeInput(V2Model):
     product_code: StrictStr = Field(...)
     product_filter_codes: Optional[List[StrictStr]] = None
     with_product_filters: Optional[StrictBool] = None
+
+
+class ContractAlertWindowInput(V2Model):
+    type: Literal["contract_interval", "lifetime"] = Field(...)
 
 
 class AlertThresholdInput(V2Model):
@@ -3178,9 +3188,11 @@ for _model in (
     CatalogWalletAlertUpdateInput,
     ContractAlertScopeObjectVariant1,
     ContractAlertScopeObjectVariant2,
+    ContractAlertWindowObject,
     ContractAlertObject,
     ContractAlertsPaginated,
     ContractAlertScopeInput,
+    ContractAlertWindowInput,
     AlertThresholdInput,
     ContractAlertCreateInput,
     ContractAlert,

@@ -15,6 +15,7 @@ from .test_contracts import SAMPLES
         ("ContractWalletObject", "tax_application", "future_tax_application"),
         ("FeaturePrivilegeObject", "value_type", "future_value_type"),
         ("AlertThresholdObject", "notify_on", ["future_notification"]),
+        ("ContractAlertWindowObject", "type", "future_window"),
     ],
 )
 def test_catalog_response_models_preserve_unknown_ordinary_enum_values(name, field, value):
@@ -64,3 +65,5 @@ def test_catalog_request_enums_remain_strict():
         models.FeaturePrivilegeCreate(code="seats", value_type="future_value_type")
     with pytest.raises(ValueError, match="type"):
         models.CatalogWalletSelectorInput(type="future_selector", code="api_requests")
+    with pytest.raises(ValueError, match="type"):
+        models.ContractAlertWindowInput(type="future_window")
